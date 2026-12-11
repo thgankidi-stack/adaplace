@@ -1,0 +1,108 @@
+server_version 18.7
+sf 0.1: lineitem column types in PostgreSQL ['BIGINT', 'BIGINT', 'BIGINT', 'BIGINT', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'VARCHAR', 'VARCHAR', 'DATE', 'DATE', 'DATE', 'VARCHAR', 'VARCHAR', 'VARCHAR']
+sf 0.1 Q1 inst 0: match; rows 4; placements agreeing 5/5
+sf 0.1 Q1 inst 1: match; rows 4; placements agreeing 5/5
+sf 0.1 Q1 inst 2: match; rows 4; placements agreeing 5/5
+sf 0.1 Q1 inst 3: match; rows 4; placements agreeing 5/5
+sf 0.1 Q1 inst 4: match; rows 4; placements agreeing 5/5
+sf 0.1 Q1 inst 5: match; rows 4; placements agreeing 5/5
+sf 0.1 Q1 inst 6: match; rows 4; placements agreeing 5/5
+sf 0.1 Q1 inst 7: match; rows 4; placements agreeing 5/5
+sf 0.1 Q10 inst 0: match; rows 20; placements agreeing 5/5
+sf 0.1 Q10 inst 1: match; rows 20; placements agreeing 5/5
+sf 0.1 Q10 inst 2: match; rows 20; placements agreeing 5/5
+sf 0.1 Q10 inst 3: match; rows 20; placements agreeing 5/5
+sf 0.1 Q10 inst 4: match; rows 20; placements agreeing 5/5
+sf 0.1 Q10 inst 5: match; rows 20; placements agreeing 5/5
+sf 0.1 Q10 inst 6: match; rows 20; placements agreeing 5/5
+sf 0.1 Q10 inst 7: match; rows 20; placements agreeing 5/5
+sf 0.1 Q12 inst 0: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q12 inst 1: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q12 inst 2: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q12 inst 3: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q12 inst 4: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q12 inst 5: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q12 inst 6: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q12 inst 7: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 0.1 Q14 inst 0: match; rows 1; placements agreeing 5/5
+sf 0.1 Q14 inst 1: match; rows 1; placements agreeing 5/5
+sf 0.1 Q14 inst 2: match; rows 1; placements agreeing 5/5
+sf 0.1 Q14 inst 3: match; rows 1; placements agreeing 5/5
+sf 0.1 Q14 inst 4: match; rows 1; placements agreeing 5/5
+sf 0.1 Q14 inst 5: match; rows 1; placements agreeing 5/5
+sf 0.1 Q14 inst 6: match; rows 1; placements agreeing 5/5
+sf 0.1 Q14 inst 7: match; rows 1; placements agreeing 5/5
+sf 0.1 Q19 inst 0: match; rows 1; placements agreeing 7/7
+sf 0.1 Q19 inst 1: match; rows 1; placements agreeing 7/7
+sf 0.1 Q19 inst 2: match; rows 1; placements agreeing 7/7
+sf 0.1 Q19 inst 3: match; rows 1; placements agreeing 7/7
+sf 0.1 Q19 inst 4: match; rows 1; placements agreeing 7/7
+sf 0.1 Q19 inst 5: match; rows 1; placements agreeing 7/7
+sf 0.1 Q19 inst 6: match; rows 1; placements agreeing 7/7
+sf 0.1 Q19 inst 7: match; rows 1; placements agreeing 7/7
+sf 0.1 Q3 inst 0: match; rows 10; placements agreeing 7/7
+sf 0.1 Q3 inst 1: match; rows 10; placements agreeing 7/7
+sf 0.1 Q3 inst 2: match; rows 10; placements agreeing 7/7
+sf 0.1 Q3 inst 3: match; rows 10; placements agreeing 7/7
+sf 0.1 Q3 inst 4: match; rows 10; placements agreeing 7/7
+sf 0.1 Q3 inst 5: match; rows 10; placements agreeing 7/7
+sf 0.1 Q3 inst 6: match; rows 10; placements agreeing 7/7
+sf 0.1 Q3 inst 7: match; rows 10; placements agreeing 7/7
+sf 0.1 Q5 inst 0: match; rows 5; placements agreeing 5/5
+sf 0.1 Q5 inst 1: match; rows 5; placements agreeing 5/5
+sf 0.1 Q5 inst 2: match; rows 5; placements agreeing 5/5
+sf 0.1 Q5 inst 3: match; rows 5; placements agreeing 5/5
+sf 0.1 Q5 inst 4: match; rows 5; placements agreeing 5/5
+sf 0.1 Q5 inst 5: match; rows 5; placements agreeing 5/5
+sf 0.1 Q5 inst 6: match; rows 5; placements agreeing 5/5
+sf 0.1 Q5 inst 7: match; rows 5; placements agreeing 5/5
+sf 0.1 Q6 inst 0: match; rows 1; placements agreeing 5/5
+sf 0.1 Q6 inst 1: match; rows 1; placements agreeing 5/5
+sf 0.1 Q6 inst 2: match; rows 1; placements agreeing 5/5
+sf 0.1 Q6 inst 3: match; rows 1; placements agreeing 5/5
+sf 0.1 Q6 inst 4: match; rows 1; placements agreeing 5/5
+sf 0.1 Q6 inst 5: match; rows 1; placements agreeing 5/5
+sf 0.1 Q6 inst 6: match; rows 1; placements agreeing 5/5
+sf 0.1 Q6 inst 7: match; rows 1; placements agreeing 5/5
+sf 1.0: lineitem column types in PostgreSQL ['BIGINT', 'BIGINT', 'BIGINT', 'BIGINT', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'VARCHAR', 'VARCHAR', 'DATE', 'DATE', 'DATE', 'VARCHAR', 'VARCHAR', 'VARCHAR']
+sf 1.0 Q1 inst 0: match; rows 4; placements agreeing 5/5
+sf 1.0 Q1 inst 1: match; rows 4; placements agreeing 5/5
+sf 1.0 Q1 inst 2: match; rows 4; placements agreeing 5/5
+sf 1.0 Q1 inst 3: match; rows 4; placements agreeing 5/5
+sf 1.0 Q1 inst 4: match; rows 4; placements agreeing 5/5
+sf 1.0 Q10 inst 0: match; rows 20; placements agreeing 5/5
+sf 1.0 Q10 inst 1: match; rows 20; placements agreeing 5/5
+sf 1.0 Q10 inst 2: match; rows 20; placements agreeing 5/5
+sf 1.0 Q10 inst 3: match; rows 20; placements agreeing 5/5
+sf 1.0 Q10 inst 4: match; rows 20; placements agreeing 5/5
+sf 1.0 Q12 inst 0: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 1.0 Q12 inst 1: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 1.0 Q12 inst 2: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 1.0 Q12 inst 3: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 1.0 Q12 inst 4: match (type only for some placements); rows 2; placements agreeing 4/5; type only ['duckdb']
+sf 1.0 Q14 inst 0: match; rows 1; placements agreeing 5/5
+sf 1.0 Q14 inst 1: match; rows 1; placements agreeing 5/5
+sf 1.0 Q14 inst 2: match; rows 1; placements agreeing 5/5
+sf 1.0 Q14 inst 3: match; rows 1; placements agreeing 5/5
+sf 1.0 Q14 inst 4: match; rows 1; placements agreeing 5/5
+sf 1.0 Q19 inst 0: match; rows 1; placements agreeing 7/7
+sf 1.0 Q19 inst 1: match; rows 1; placements agreeing 7/7
+sf 1.0 Q19 inst 2: match; rows 1; placements agreeing 7/7
+sf 1.0 Q19 inst 3: match; rows 1; placements agreeing 7/7
+sf 1.0 Q19 inst 4: match; rows 1; placements agreeing 7/7
+sf 1.0 Q3 inst 0: match; rows 10; placements agreeing 7/7
+sf 1.0 Q3 inst 1: match; rows 10; placements agreeing 7/7
+sf 1.0 Q3 inst 2: match; rows 10; placements agreeing 7/7
+sf 1.0 Q3 inst 3: match; rows 10; placements agreeing 7/7
+sf 1.0 Q3 inst 4: match; rows 10; placements agreeing 7/7
+sf 1.0 Q5 inst 0: match; rows 5; placements agreeing 5/5
+sf 1.0 Q5 inst 1: match; rows 5; placements agreeing 5/5
+sf 1.0 Q5 inst 2: match; rows 5; placements agreeing 5/5
+sf 1.0 Q5 inst 3: match; rows 5; placements agreeing 5/5
+sf 1.0 Q5 inst 4: match; rows 5; placements agreeing 5/5
+sf 1.0 Q6 inst 0: match; rows 1; placements agreeing 5/5
+sf 1.0 Q6 inst 1: match; rows 1; placements agreeing 5/5
+sf 1.0 Q6 inst 2: match; rows 1; placements agreeing 5/5
+sf 1.0 Q6 inst 3: match; rows 1; placements agreeing 5/5
+sf 1.0 Q6 inst 4: match; rows 1; placements agreeing 5/5
+instances 104, value mismatches 0, instances with type-only differences 13

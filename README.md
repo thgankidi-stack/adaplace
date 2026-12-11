@@ -22,6 +22,8 @@ AdaPlace decides which engine runs which part of a query. A capability gate repa
 | `prototype/replay.py` | Replays the policies over the measured matrix (RQ1, RQ2, robustness, RQ5 simulation) |
 | `prototype/live_and_overhead.py` | Live run on fresh query instances, and the placement overhead (RQ4) |
 | `prototype/replay_live_check.py` | Replay prediction compared with the live run (Section 6.6) |
+| `prototype/replay_baselines.py` | Deployable online baselines (epsilon-greedy, UCB, explore-then-commit) on the replay streams (Section 6.2) |
+| `prototype/check_pg_tpch.py` | Runs all 104 query instances on PostgreSQL with TPC-H DECIMAL types and compares with the matrix (Section 6.5) |
 | `prototype/divergence_suite.py` | The 30-case suite of PostgreSQL divergences, run naively and through the gate (RQ3) |
 | `prototype/check_pg_expected.py` | Runs the 30 cases on a PostgreSQL server and checks the expected values |
 | `prototype/figures.py` | Draws Figures 2–5 from `results/replay.json` |
@@ -34,10 +36,12 @@ AdaPlace decides which engine runs which part of a query. A capability gate repa
 | File | Paper |
 |---|---|
 | `results/matrix_sf0.1.jsonl`, `results/matrix_sf1.jsonl` (and `.log`) | Every measured placement run: the input to all replay results |
-| `results/replay.json` | Table 6, Table 10, Figures 2–5, and the numbers in Sections 6.2–6.4 and 6.7 |
-| `results/live_overhead.json` | Table 9 and the live run in Section 6.6 |
-| `results/divergence.jsonl` | Tables 7 and 8 |
+| `results/replay.json` | Table 7 (upper part), Table 11, Figures 2–5, and the numbers in Sections 6.2–6.4 and 6.7 |
+| `results/live_overhead.json` | Table 10 and the live run in Section 6.6 |
+| `results/divergence.jsonl` | Tables 8 and 9 |
 | `results/divergence_pg18.txt` | The check of the suite's expected values on PostgreSQL 18.7 (Section 7.4) |
+| `results/replay_baselines.json` | Deployable online baselines, Table 7 (lower part) |
+| `results/tpch_pg18.txt` | All 104 TPC-H instances on PostgreSQL 18.7 with DECIMAL types (Section 6.5) |
 
 `figures.py` writes `paper/figures/`. Its file names map to the paper as follows: `fig3_latency_per_template` is Figure 2, `fig4_regret` is Figure 3, `fig6_miscalibration` is Figure 4 and `fig5_network` is Figure 5. Figure 1, the architecture diagram, is drawn in the paper's LaTeX source.
 
@@ -85,6 +89,15 @@ The replay prediction that Section 6.6 compares with the live run (200 queries a
 ```
 python replay_live_check.py ../results/matrix_sf0.1.jsonl
 ```
+
+The deployable online baselines of Table 7 (lower part) and the PostgreSQL reference check of the TPC-H instances:
+
+```
+python replay_baselines.py ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl ../results/replay_baselines.json
+python check_pg_tpch.py "host=localhost user=postgres dbname=postgres" ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl ../results/tpch_pg18.txt
+```
+
+`check_pg_tpch.py` needs `duckdb` and `psycopg` and a role that may create databases.
 
 Check the expected values of the suite against PostgreSQL (any reachable server):
 
