@@ -4,6 +4,11 @@ This repository holds the prototype, workload, raw measurements and analysis scr
 
 > T. Gankidi. *Capability-gated, feedback-driven fragment placement for adaptive query optimization across heterogeneous data engines.* Under submission to *Distributed and Parallel Databases*, 2026.
 
+Archived releases on Zenodo:
+
+- Code, v1.0: https://doi.org/10.5281/zenodo.25102757
+- Measurements and results: https://doi.org/10.5281/zenodo.25102361
+
 AdaPlace decides which engine runs which part of a query. A capability gate repairs or rejects fragments whose translation would change results. A cross-engine cost model ranks the remaining placements, and hierarchical Thompson sampling corrects the model from measured runtimes. The prototype runs over SQLite (the operational row store), DuckDB and Apache DataFusion, with lake tables in Parquet.
 
 ## Layout
