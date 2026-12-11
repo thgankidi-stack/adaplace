@@ -1,0 +1,32 @@
+server_version 18.7
+D01	match	expected=0	postgres=0
+D02	match	expected=-3	postgres=-3
+D03	match	expected=-1	postgres=-1
+D04	match	expected=2.0	postgres=Decimal('2.0')
+D05	match	expected=1	postgres=1
+D06	match	expected='ERROR'	postgres='ERROR'
+D07	match	expected=8	postgres=8.0
+D08	match	expected=3	postgres=Decimal('3')
+D09	match	expected=-3	postgres=Decimal('-3')
+D10	match	expected=-2	postgres=Decimal('-2')
+D11	match	expected=4	postgres=4
+D12	match	expected=-4	postgres=-4
+D13	match	expected='2001-01-01'	postgres=datetime.datetime(2001, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+D14	match	expected='2001-01-01'	postgres=datetime.datetime(2001, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+D15	match	expected='2024-02-29'	postgres=datetime.datetime(2024, 2, 29, 0, 0)
+D16	match	expected=0	postgres=Decimal('0')
+D17	match	expected=True	postgres=True
+D18	match	expected=None	postgres=None
+D19	match	expected=1	postgres=1
+D20	match	expected=False	postgres=False
+D21	match	expected=None	postgres=None
+D22	match	expected='x1'	postgres='x1'
+D23	match	expected=2	postgres=2
+D24	match	expected='ell'	postgres='ell'
+D25	match	expected=5	postgres=5
+D26	match	expected=1	postgres=1
+D27	match	expected=1	postgres=1
+D28	match	expected=None	postgres=None
+D29	match	expected=1.5	postgres=Decimal('1.5000000000000000')
+D30	match	expected=1	postgres=1
+mismatches 0 of 30

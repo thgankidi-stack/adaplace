@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.pyc
+paper/figures/*.pdf
+paper/figures/*.png
+.venv/

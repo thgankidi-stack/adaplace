@@ -1,0 +1,6 @@
+datafusion 8ed9a2e 2026-12-09
+duckdb b9101fd1 2026-12-09
+pg_lake f2ea305 2026-12-09
+postgres 4bb9d21 2026-12-09
+sqlglot 19e14d0 2026-12-09
+trino 9a7c0e3 2026-12-09

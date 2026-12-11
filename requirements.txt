@@ -1,0 +1,9 @@
+# Versions used for every result in the paper (Python 3.14.5)
+duckdb==2.0.1
+datafusion==55.0.0
+sqlglot==30.39.0
+pyarrow==26.0.1
+numpy==2.5.5
+matplotlib==3.11.2
+# only for check_pg_expected.py
+psycopg[binary]==3.3.10

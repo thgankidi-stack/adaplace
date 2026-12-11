@@ -1,0 +1,91 @@
+# AdaPlace: capability-gated, feedback-driven fragment placement across heterogeneous engines
+
+This repository holds the prototype, workload, raw measurements and analysis scripts for the paper
+
+> T. Gankidi. *Capability-gated, feedback-driven fragment placement for adaptive query optimization across heterogeneous data engines.* Under submission to *Distributed and Parallel Databases*, 2026.
+
+AdaPlace decides which engine runs which part of a query. A capability gate repairs or rejects fragments whose translation would change results. A cross-engine cost model ranks the remaining placements, and hierarchical Thompson sampling corrects the model from measured runtimes. The prototype runs over SQLite (the operational row store), DuckDB and Apache DataFusion, with lake tables in Parquet.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `prototype/adaplace.py` | Core: catalogue and statistics, decomposition into fragments, placement enumeration, capability gate (rules R1–R7), cost model, Thompson sampling, executor |
+| `prototype/workload.py` | The eight TPC-H-derived templates and their parameter generator |
+| `prototype/gen_data.py` | Generates TPC-H data with DuckDB's dbgen and splits it into a SQLite operational tier and a Parquet lake tier |
+| `prototype/run_matrix.py` | Executes every placement of every query instance (the measurement matrix) |
+| `prototype/replay.py` | Replays the policies over the measured matrix (RQ1, RQ2, robustness, RQ5 simulation) |
+| `prototype/live_and_overhead.py` | Live run on fresh query instances, and the placement overhead (RQ4) |
+| `prototype/divergence_suite.py` | The 30-case suite of PostgreSQL divergences, run naively and through the gate (RQ3) |
+| `prototype/check_pg_expected.py` | Runs the 30 cases on a PostgreSQL server and checks the expected values |
+| `prototype/figures.py` | Draws Figures 2–5 from `results/replay.json` |
+| `prototype/smoke.py` | Quick check that every placement of every template returns the same result |
+| `results/` | Raw outputs used in the paper (see below) |
+| `notes/code_study.md`, `notes/repo_commits.txt` | Notes from the source-level analysis in Section 3, with the commits studied |
+
+## Results and where they appear in the paper
+
+| File | Paper |
+|---|---|
+| `results/matrix_sf0.1.jsonl`, `results/matrix_sf1.jsonl` (and `.log`) | Every measured placement run: the input to all replay results |
+| `results/replay.json` | Table 6, Table 10, Figures 2–5, and the numbers in Sections 6.2–6.4 and 6.7 |
+| `results/live_overhead.json` | Table 9 and the live run in Section 6.6 |
+| `results/divergence.jsonl` | Tables 7 and 8 |
+| `results/divergence_pg18.txt` | The check of the suite's expected values on PostgreSQL 18.7 (Section 7.4) |
+
+`figures.py` writes `paper/figures/`. Its file names map to the paper as follows: `fig3_latency_per_template` is Figure 2, `fig4_regret` is Figure 3, `fig6_miscalibration` is Figure 4 and `fig5_network` is Figure 5. Figure 1, the architecture diagram, is drawn in the paper's LaTeX source.
+
+## Setup
+
+The results were produced with Python 3.14.5 on Windows 11 (Intel Core i5-10310U, 16 GB RAM).
+
+```
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt      # on Windows: .venv\Scripts\pip
+```
+
+## Reproducing
+
+Run the scripts from `prototype/`. Paths are relative to that folder.
+
+Re-derive every replay result from the shipped measurements (about one minute). The replay is seeded, so it reproduces `results/replay.json` exactly:
+
+```
+cd prototype
+python replay.py ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl
+python figures.py
+```
+
+Re-run the divergence suite (seconds; it needs no data):
+
+```
+python divergence_suite.py ../results/divergence.jsonl
+```
+
+Re-measure from scratch. Runtimes depend on the machine, so absolute numbers will differ from the paper:
+
+```
+python gen_data.py 0.1 1                                   # writes ../data/sf0.1 and ../data/sf1 (about 380 MB)
+python smoke.py ../data/sf0.1 120
+python run_matrix.py ../data/sf0.1 ../results/matrix_sf0.1.jsonl 8 120
+python run_matrix.py ../data/sf1   ../results/matrix_sf1.jsonl   5 120
+python live_and_overhead.py ../data/sf0.1 ../results/live_overhead.json 200
+```
+
+`run_matrix.py` resumes from records already present in its output file, so delete the shipped file first if you want a fresh matrix.
+
+Check the expected values of the suite against PostgreSQL (any reachable server):
+
+```
+python check_pg_expected.py "host=localhost port=5432 user=postgres dbname=postgres" ../results/divergence_pg18.txt
+```
+
+## Notes
+
+- The workloads are derived from TPC-H. The results are not TPC-H benchmark results and are not comparable with published TPC-H results.
+- The TPC-H data are not included. `gen_data.py` regenerates them deterministically with DuckDB's TPC-H extension.
+- The code was written with the assistance of the large language model Claude (Anthropic), used through the Claude Code tool. The author specified each component, reviewed the code and checked its behaviour against the engines' own results.
+
+## Licence
+
+MIT. See `LICENSE`.
