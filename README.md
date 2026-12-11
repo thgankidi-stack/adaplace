@@ -21,6 +21,7 @@ AdaPlace decides which engine runs which part of a query. A capability gate repa
 | `prototype/run_matrix.py` | Executes every placement of every query instance (the measurement matrix) |
 | `prototype/replay.py` | Replays the policies over the measured matrix (RQ1, RQ2, robustness, RQ5 simulation) |
 | `prototype/live_and_overhead.py` | Live run on fresh query instances, and the placement overhead (RQ4) |
+| `prototype/replay_live_check.py` | Replay prediction compared with the live run (Section 6.6) |
 | `prototype/divergence_suite.py` | The 30-case suite of PostgreSQL divergences, run naively and through the gate (RQ3) |
 | `prototype/check_pg_expected.py` | Runs the 30 cases on a PostgreSQL server and checks the expected values |
 | `prototype/figures.py` | Draws Figures 2–5 from `results/replay.json` |
@@ -78,6 +79,12 @@ python live_and_overhead.py ../data/sf0.1 ../results/live_overhead.json 200
 ```
 
 `run_matrix.py` resumes from records already present in its output file, so delete the shipped file first if you want a fresh matrix.
+
+The replay prediction that Section 6.6 compares with the live run (200 queries at SF 0.1, ten seeds) comes from the shipped matrix:
+
+```
+python replay_live_check.py ../results/matrix_sf0.1.jsonl
+```
 
 Check the expected values of the suite against PostgreSQL (any reachable server):
 
