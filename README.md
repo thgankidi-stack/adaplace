@@ -11,6 +11,16 @@ Archived releases on Zenodo:
 
 AdaPlace decides which engine runs which part of a query. A capability gate screens fragments for known translation hazards and repairs or rejects some of them. A cross-engine cost model ranks the remaining placements, and hierarchical Thompson sampling corrects the model from measured runtimes. The prototype runs over SQLite (the operational row store), DuckDB and Apache DataFusion, with lake tables in Parquet.
 
+## Online Resource 1
+
+*Distributed and Parallel Databases*. Thirupathi Gankidi, Independent Researcher, Austin, TX, USA. Correspondence: thgankidi@gmail.com. The article title appears above.
+
+**Caption for ESM_1.zip.** Measurement logs, replay scripts and results for the range-join experiments (Tables 12–14) and the fixed and restricted robustness controls.
+
+From the extracted ZIP, install the dependencies in `requirements.txt` and run the range-join and robustness commands below from `prototype/`. The included logs suffice for the replays. To collect new range-join timings, first run `python gen_data.py 1`. The PostgreSQL TPC-H checker is also included.
+
+The broader repository workflow below requires the full [experiment checkout](https://github.com/thgankidi-stack/adaplace/tree/97451f0de616ef3a32f9920e1e7acbd61cd954ac) for `figures.py`, `replay_baselines.py`, `divergence_suite.py`, `check_pg_expected.py`, `smoke.py`, `run_matrix.py`, `live_and_overhead.py`, `live_seeds.py`, and `replay_live_check.py`.
+
 ## Layout
 
 | Path | Contents |
@@ -132,10 +142,10 @@ The deployable online baselines of Table 7 (lower part) and the PostgreSQL refer
 
 ```
 python replay_baselines.py ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl ../results/replay_baselines.json
-python check_pg_tpch.py "host=localhost user=postgres dbname=postgres" ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl ../results/tpch_pg18.txt
+python check_pg_tpch.py "host=localhost user=postgres dbname=postgres" ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl tpch_pg18_rerun.txt
 ```
 
-`check_pg_tpch.py` needs `duckdb`, `psycopg` and a PostgreSQL role with TEMP permission.
+`check_pg_tpch.py` needs `duckdb`, `psycopg` and a PostgreSQL role with TEMP permission. An earlier version of the checker produced the archived `results/tpch_pg18.txt`. The current checker creates session-local temporary tables and reproduced the archived report byte for byte (104 instances, zero value mismatches, and 13 instances with type-only differences). The command above writes a separate report you can compare with the archive.
 It loads the reference in temporary tables scoped to its connection. It does not create or drop databases.
 
 Check the expected values of the suite against PostgreSQL (any reachable server):
@@ -148,7 +158,7 @@ python check_pg_expected.py "host=localhost port=5432 user=postgres dbname=postg
 
 - The workloads are derived from TPC-H. The results are not TPC-H benchmark results and are not comparable with published TPC-H results.
 - The TPC-H data are not included. `gen_data.py` regenerates them deterministically with DuckDB's TPC-H extension.
-- The code was written with the assistance of the large language model Claude (Anthropic), used through the Claude Code tool. The author specified each component, reviewed the code and checked its behaviour against the engines' own results.
+- Claude (Anthropic), through Claude Code, assisted with prototype implementation and experiment scripting. OpenAI Codex assisted with supplemental experiments, analysis and revisions to the reproducibility code. The author specified each component, reviewed the code and checked its behaviour against the engines' own results.
 
 ## Licence
 
