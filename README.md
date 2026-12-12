@@ -90,6 +90,19 @@ mixed replay combines the original SF 1 matrix with the measured range-join matr
 The published Zenodo v1.1 snapshot predates these follow-up experiments and the fixed
 and restricted robustness controls.
 
+Test the frozen movement-only rule on the additional range widths near the crossover
+and replay different range-join shares (10%, 50%, and 90%):
+
+```bash
+python selective_join.py ../data/sf1 ../results/crossover_validation.json --near-crossover
+python selectivity_controls.py ../results/selectivity_controls.json ../results/matrix_sf1.jsonl ../results/crossover_validation.json
+```
+
+This is a fresh interval grid for the same join shape, not a held-out query template.
+The rule uses the order-key span and relation cardinalities, selects the direction with
+fewer estimated moved rows, and uses fixed DataFusion for the other SF 1 templates.
+The diagnostic replays share query streams and report paired seed-level differences.
+
 Re-run the divergence suite (seconds; it needs no data):
 
 ```
