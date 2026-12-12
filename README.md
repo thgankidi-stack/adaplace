@@ -21,6 +21,7 @@ AdaPlace decides which engine runs which part of a query. A capability gate repa
 | `prototype/run_matrix.py` | Executes every placement of every query instance (the measurement matrix) |
 | `prototype/replay.py` | Replays the policies over the measured matrix (RQ1, RQ2, robustness, RQ5 simulation) |
 | `prototype/live_and_overhead.py` | Live run on fresh query instances, and the placement overhead (RQ4) |
+| `prototype/live_seeds.py` | Live run repeated on further query streams (Section 6.6) |
 | `prototype/replay_live_check.py` | Replay prediction compared with the live run (Section 6.6) |
 | `prototype/replay_baselines.py` | Deployable online baselines (epsilon-greedy, UCB, explore-then-commit) on the replay streams (Section 6.2) |
 | `prototype/check_pg_tpch.py` | Runs all 104 query instances on PostgreSQL with TPC-H DECIMAL types and compares with the matrix (Section 6.5) |
@@ -38,6 +39,7 @@ AdaPlace decides which engine runs which part of a query. A capability gate repa
 | `results/matrix_sf0.1.jsonl`, `results/matrix_sf1.jsonl` (and `.log`) | Every measured placement run: the input to all replay results |
 | `results/replay.json` | Table 7 (upper part), Table 11, Figures 2–5, and the numbers in Sections 6.2–6.4 and 6.7 |
 | `results/live_overhead.json` | Table 10 and the live run in Section 6.6 |
+| `results/live_seeds.json` | The five further live streams in Section 6.6 |
 | `results/divergence.jsonl` | Tables 8 and 9 |
 | `results/divergence_pg18.txt` | The check of the suite's expected values on PostgreSQL 18.7 (Section 7.4) |
 | `results/replay_baselines.json` | Deployable online baselines, Table 7 (lower part) |
@@ -80,6 +82,7 @@ python smoke.py ../data/sf0.1 120
 python run_matrix.py ../data/sf0.1 ../results/matrix_sf0.1.jsonl 8 120
 python run_matrix.py ../data/sf1   ../results/matrix_sf1.jsonl   5 120
 python live_and_overhead.py ../data/sf0.1 ../results/live_overhead.json 200
+python live_seeds.py ../data/sf0.1 ../results/live_seeds.json 200 1 2 3 4 5
 ```
 
 `run_matrix.py` resumes from records already present in its output file, so delete the shipped file first if you want a fresh matrix.
