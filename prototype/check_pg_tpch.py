@@ -13,7 +13,7 @@ the number type only (for example DuckDB's DECIMAL(38,0) counts in Q12) and is r
 
 Needs duckdb (for dbgen) and psycopg. Usage:
   python check_pg_tpch.py "<dsn>" ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl [out.txt]
-The DSN must allow CREATE DATABASE; databases tpch_sf0_1 and tpch_sf1 are (re)created.
+The PostgreSQL role needs TEMP permission on the connected database.
 """
 import datetime as dt
 import decimal
@@ -48,29 +48,22 @@ def normalise(rows, ordered):
     return out if ordered else sorted(out, key=repr)
 
 
-def load(dsn, sf):
-    db = f"tpch_sf{str(sf).replace('.', '_')}"
-    with psycopg.connect(dsn, autocommit=True) as c:
-        c.execute(f"DROP DATABASE IF EXISTS {db}")
-        c.execute(f"CREATE DATABASE {db}")
-    con = duckdb.connect()
-    con.execute(f"CALL dbgen(sf={sf})")
-    target = psycopg.conninfo.make_conninfo(dsn, dbname=db)
-    with psycopg.connect(target) as pg, tempfile.TemporaryDirectory() as tmp:
+def load(pg, sf):
+    with duckdb.connect() as con, tempfile.TemporaryDirectory() as tmp:
+        con.execute(f"CALL dbgen(sf={sf})")
         for t in TABLES:
             cols = con.execute(f"DESCRIBE {t}").fetchall()
             pgtype = {"INTEGER": "integer", "BIGINT": "bigint", "DATE": "date", "VARCHAR": "text"}
             ddl = ", ".join(f"{n} {pgtype.get(ty, ty.lower())}" for n, ty, *_ in cols)
-            pg.execute(f"CREATE TABLE {t} ({ddl})")
+            pg.execute(f"CREATE TEMP TABLE {t} ({ddl}) ON COMMIT DROP")
             path = os.path.join(tmp, f"{t}.csv")
             con.execute(f"COPY {t} TO '{path}' (HEADER false, DELIMITER '|')")
-            with pg.cursor().copy(f"COPY {t} FROM STDIN WITH (FORMAT csv, DELIMITER '|')") as cp:
+            with pg.cursor().copy(f"COPY pg_temp.{t} FROM STDIN WITH (FORMAT csv, DELIMITER '|')") as cp:
                 with open(path, "rb") as f:
                     while chunk := f.read(1 << 20):
                         cp.write(chunk)
-        pg.execute("ANALYZE")
-        types = {t: [r[1] for r in con.execute(f"DESCRIBE {t}").fetchall()] for t in ("lineitem",)}
-    return target, types
+            pg.execute(f"ANALYZE pg_temp.{t}")
+        return [r[1] for r in con.execute("DESCRIBE lineitem").fetchall()]
 
 
 def main():
@@ -86,9 +79,9 @@ def main():
                 sf = r["sf"]
             elif r["kind"] == "run" and r["status"] == "ok":
                 inst.setdefault((r["template"], r["inst"]), {"sql": r["sql"], "hashes": {}})["hashes"][r["arm"]] = r["result_hash"]
-        target, types = load(dsn, sf)
-        lines.append(f"sf {sf}: lineitem column types in PostgreSQL {types['lineitem']}")
-        with psycopg.connect(target) as pg:
+        with psycopg.connect(dsn) as pg:
+            types = load(pg, sf)
+            lines.append(f"sf {sf}: lineitem column types in PostgreSQL {types}")
             ver = pg.execute("SHOW server_version").fetchone()[0]
             for (tname, k), d in sorted(inst.items()):
                 rows = pg.execute(d["sql"]).fetchall()

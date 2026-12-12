@@ -1,0 +1,3641 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5",
+  "duckdb": "2.0.1",
+  "datafusion": "55.0.0",
+  "sqlite": "3.50.4",
+  "sqlglot": "30.39.0",
+  "executor_threads": 8,
+  "cases": [
+    {
+      "start": 800001,
+      "width": 8192,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 800001 AND o.o_orderkey < 808193",
+      "result": {
+        "n": 2048,
+        "customer_key_sum": 154242459
+      },
+      "estimated_costs": {
+        "datafusion": 5225216.582722851,
+        "sqlite<-duckdb": 23134204.765721176,
+        "duckdb": 5225216.582722851,
+        "sqlite<-datafusion": 23134204.765721176
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.2533901999995578,
+            "move": 0.0020625000033760443,
+            "root": 0.03956079999625217,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.30390739999711514
+          },
+          {
+            "fragments": 0.20202989999961574,
+            "move": 0.0012702999956673011,
+            "root": 0.03887360000226181,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.24991440000303555
+          },
+          {
+            "fragments": 0.2252677000069525,
+            "move": 0.0019034000142710283,
+            "root": 0.03408469998976216,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2725767999945674
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.20364279999921564,
+            "move": 0.00013830000534653664,
+            "root": 0.013397300004726276,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2275151000067126
+          },
+          {
+            "fragments": 0.19905809999909252,
+            "move": 0.00010540000221226364,
+            "root": 0.011963799988734536,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21672070000204258
+          },
+          {
+            "fragments": 0.19675490001100115,
+            "move": 0.0001581999968038872,
+            "root": 0.012711499992292374,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21750909999536816
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.02029860000766348,
+            "move": 0.00618199999735225,
+            "root": 0.003367400000570342,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.04055710000102408
+          },
+          {
+            "fragments": 0.020090999998501502,
+            "move": 0.004683299994212575,
+            "root": 0.0023233999963849783,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.03575159999309108
+          },
+          {
+            "fragments": 0.021963099992717616,
+            "move": 0.005783000000519678,
+            "root": 0.0034195000043837354,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.041458799998508766
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.010764299993752502,
+            "move": 0.0037650000012945384,
+            "root": 0.002408500004094094,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.024451999997836538
+          },
+          {
+            "fragments": 0.01176110000233166,
+            "move": 0.0059951000002911314,
+            "root": 0.0024391999904764816,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.02795630000764504
+          },
+          {
+            "fragments": 0.01247069999226369,
+            "move": 0.0034943000064231455,
+            "root": 0.002589700001408346,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.024871400004485622
+          }
+        ]
+      }
+    },
+    {
+      "start": 400001,
+      "width": 131072,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 400001 AND o.o_orderkey < 531073",
+      "result": {
+        "n": 32768,
+        "customer_key_sum": 2462603330
+      },
+      "estimated_costs": {
+        "sqlite<-datafusion": 18782929.630096253,
+        "sqlite<-duckdb": 18782929.630096253,
+        "datafusion": 5122833.638355206,
+        "duckdb": 5122833.638355206
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.15288950000831392,
+            "move": 0.001257600000826642,
+            "root": 0.031993700002203695,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19110430000000633
+          },
+          {
+            "fragments": 0.21199119999073446,
+            "move": 0.0010574000043561682,
+            "root": 0.04129340000508819,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.25934800000686664
+          },
+          {
+            "fragments": 0.15793699999630917,
+            "move": 0.0013910999987274408,
+            "root": 0.03622490000270773,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20269819999521133
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.14849030000914354,
+            "move": 9.980000322684646e-05,
+            "root": 0.017642599996179342,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17142110000713728
+          },
+          {
+            "fragments": 0.15411519999906886,
+            "move": 0.00011759999324567616,
+            "root": 0.021176800000830553,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1808294000074966
+          },
+          {
+            "fragments": 0.19099699999787845,
+            "move": 0.0001007999962894246,
+            "root": 0.017174399996292777,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21454020000237506
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.017028500005835667,
+            "move": 0.04689179999695625,
+            "root": 0.026950700004817918,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.09622659999877214
+          },
+          {
+            "fragments": 0.01677049999125302,
+            "move": 0.06351469999935944,
+            "root": 0.02872029998979997,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.11477860000741202
+          },
+          {
+            "fragments": 0.016060099995229393,
+            "move": 0.063208499996108,
+            "root": 0.037917299996479414,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.12257550000504125
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.012703200001851656,
+            "move": 0.04484240000601858,
+            "root": 0.025385399989318103,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.08864449999236967
+          },
+          {
+            "fragments": 0.01348790001065936,
+            "move": 0.052194899995811284,
+            "root": 0.02887810001266189,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.1004016000078991
+          },
+          {
+            "fragments": 0.015520199987804517,
+            "move": 0.04931590000342112,
+            "root": 0.0290948999900138,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.09960010000213515
+          }
+        ]
+      }
+    },
+    {
+      "start": 400001,
+      "width": 512,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 400001 AND o.o_orderkey < 400513",
+      "result": {
+        "n": 128,
+        "customer_key_sum": 8961320
+      },
+      "estimated_costs": {
+        "duckdb": 5061905.628925871,
+        "sqlite<-duckdb": 16193489.229349522,
+        "datafusion": 5061905.628925871,
+        "sqlite<-datafusion": 16193489.229349522
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.20153429999481887,
+            "move": 0.0010725000029196963,
+            "root": 0.03440799999225419,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.24281900000642054
+          },
+          {
+            "fragments": 0.1547461000009207,
+            "move": 0.0010627000010572374,
+            "root": 0.02839589999348391,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18981039999925997
+          },
+          {
+            "fragments": 0.1446192000003066,
+            "move": 0.0010859000030905008,
+            "root": 0.03196439999737777,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18250429999898188
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1528719999914756,
+            "move": 0.00010630000906530768,
+            "root": 0.010133699994185008,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17017430000123568
+          },
+          {
+            "fragments": 0.14932919999409933,
+            "move": 0.00012260000221431255,
+            "root": 0.009302499995101243,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.163856900006067
+          },
+          {
+            "fragments": 0.15237080000224523,
+            "move": 9.820000559557229e-05,
+            "root": 0.009596100004273467,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16681809999863617
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.015173200008575805,
+            "move": 0.0005478000093717128,
+            "root": 0.0003333000058773905,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.02127749999635853
+          },
+          {
+            "fragments": 0.01866060000611469,
+            "move": 0.0005400999943958595,
+            "root": 0.0003470000083325431,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.02603829999861773
+          },
+          {
+            "fragments": 0.014150899995001964,
+            "move": 0.0005315000016707927,
+            "root": 0.0003667999990284443,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.020250599991413765
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.007373600004939362,
+            "move": 0.0004715999966720119,
+            "root": 0.0003547000087564811,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.013349200002267025
+          },
+          {
+            "fragments": 0.009628500003600493,
+            "move": 0.0006450999935623258,
+            "root": 0.0004921000072499737,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.018613799999002367
+          },
+          {
+            "fragments": 0.00824879998981487,
+            "move": 0.0006152999994810671,
+            "root": 0.00038579999818466604,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.015837900005863048
+          }
+        ]
+      }
+    },
+    {
+      "start": 1,
+      "width": 8192,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1 AND o.o_orderkey < 8193",
+      "result": {
+        "n": 2048,
+        "customer_key_sum": 153219513
+      },
+      "estimated_costs": {
+        "duckdb": 4879096.000682667,
+        "datafusion": 4879096.000682667,
+        "sqlite<-datafusion": 8424080.029013338,
+        "sqlite<-duckdb": 8424080.029013338
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.15279579999332782,
+            "move": 0.0011073000059695914,
+            "root": 0.03456970000115689,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19399590000102762
+          },
+          {
+            "fragments": 0.1544482000026619,
+            "move": 0.0018683999951463193,
+            "root": 0.028161599999293685,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19086119999701623
+          },
+          {
+            "fragments": 0.15385640000749845,
+            "move": 0.0015863000007811934,
+            "root": 0.028544799992232583,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1916917999915313
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.19744499999796972,
+            "move": 0.00013779998698737472,
+            "root": 0.011822300002677366,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21649459999753162
+          },
+          {
+            "fragments": 0.1529150000133086,
+            "move": 0.00011209999502170831,
+            "root": 0.013128699996741489,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1720119999954477
+          },
+          {
+            "fragments": 0.1528035999945132,
+            "move": 9.619999036658555e-05,
+            "root": 0.013002799998503178,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1713274000067031
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.014008800004376099,
+            "move": 0.0035582999989856035,
+            "root": 0.002259600005345419,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.02515750000020489
+          },
+          {
+            "fragments": 0.0155798999912804,
+            "move": 0.003234200004953891,
+            "root": 0.0023596999963046983,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.026818999991519377
+          },
+          {
+            "fragments": 0.01488940000126604,
+            "move": 0.005756500002462417,
+            "root": 0.002602000007755123,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.030379300005733967
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.009099099988816306,
+            "move": 0.0030147999932523817,
+            "root": 0.0023670999944442883,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.019864099987898953
+          },
+          {
+            "fragments": 0.0074834999977611005,
+            "move": 0.003088400000706315,
+            "root": 0.0019727999897440895,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.01859859999967739
+          },
+          {
+            "fragments": 0.008652100004837848,
+            "move": 0.003013299996382557,
+            "root": 0.001956299995072186,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.019295999998576008
+          }
+        ]
+      }
+    },
+    {
+      "start": 2000001,
+      "width": 512,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 2000001 AND o.o_orderkey < 2000513",
+      "result": {
+        "n": 128,
+        "customer_key_sum": 10584990
+      },
+      "estimated_costs": {
+        "duckdb": 5541837.388903111,
+        "sqlite<-datafusion": 36590589.02838222,
+        "datafusion": 5541837.388903111,
+        "sqlite<-duckdb": 36590589.02838222
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.1656284000055166,
+            "move": 0.0015702999953646213,
+            "root": 0.032141200004843995,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20462050000787713
+          },
+          {
+            "fragments": 0.13719499998842366,
+            "move": 0.001036100002238527,
+            "root": 0.030646799990790896,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1732585999998264
+          },
+          {
+            "fragments": 0.14483130000007804,
+            "move": 0.0009868000051937997,
+            "root": 0.03140439999697264,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1817867999925511
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1355903999938164,
+            "move": 8.719999459572136e-05,
+            "root": 0.008763899997575209,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.14892359999066684
+          },
+          {
+            "fragments": 0.1513062999874819,
+            "move": 9.810000483412296e-05,
+            "root": 0.008815900000627153,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16522840000106953
+          },
+          {
+            "fragments": 0.17337249999400228,
+            "move": 9.600000339560211e-05,
+            "root": 0.009031399997184053,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18684800001210533
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.013475700005074032,
+            "move": 0.00048740000056568533,
+            "root": 0.00032310000096913427,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.01951629998802673
+          },
+          {
+            "fragments": 0.013993699991260655,
+            "move": 0.00043820000428240746,
+            "root": 0.0002918999962275848,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.019441700002062134
+          },
+          {
+            "fragments": 0.019612399992183782,
+            "move": 0.0005604999896604568,
+            "root": 0.00033599999733269215,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.02550570000312291
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.0071457000012742355,
+            "move": 0.0004374999989522621,
+            "root": 0.00040839999564923346,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.014653899997938424
+          },
+          {
+            "fragments": 0.006903100002091378,
+            "move": 0.00042219999886583537,
+            "root": 0.00030700000934302807,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.012940500004333444
+          },
+          {
+            "fragments": 0.006772500011720695,
+            "move": 0.00043709999590646476,
+            "root": 0.0003166999958921224,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.012487600004533306
+          }
+        ]
+      }
+    },
+    {
+      "start": 400001,
+      "width": 32,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 400001 AND o.o_orderkey < 400033",
+      "result": {
+        "n": 8,
+        "customer_key_sum": 520261
+      },
+      "estimated_costs": {
+        "duckdb": 5061681.6288912045,
+        "sqlite<-duckdb": 16183969.227876188,
+        "sqlite<-datafusion": 16183969.227876188,
+        "datafusion": 5061681.6288912045
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.19450319999305066,
+            "move": 0.0011989999911747873,
+            "root": 0.033905599993886426,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.23994859999220353
+          },
+          {
+            "fragments": 0.16660070000216365,
+            "move": 0.0011178999993717298,
+            "root": 0.03098489998956211,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20461289999366272
+          },
+          {
+            "fragments": 0.15002129999629688,
+            "move": 0.0010806999925989658,
+            "root": 0.030055600000196137,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18595359999744687
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.193975699992734,
+            "move": 0.00011579999409150332,
+            "root": 0.010231599997496232,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21154040000692476
+          },
+          {
+            "fragments": 0.1457825999968918,
+            "move": 8.81000014487654e-05,
+            "root": 0.012719200007268228,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16326929999922868
+          },
+          {
+            "fragments": 0.15945089999877382,
+            "move": 0.00012379999679978937,
+            "root": 0.009896000003209338,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17508970000199042
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.016744699998525903,
+            "move": 0.0005249999958323315,
+            "root": 0.0004609000025084242,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.02510890000849031
+          },
+          {
+            "fragments": 0.014646499999798834,
+            "move": 0.0004456000024219975,
+            "root": 0.0003527000080794096,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.02250839999760501
+          },
+          {
+            "fragments": 0.01794829999562353,
+            "move": 0.00038579999818466604,
+            "root": 0.0003251000016462058,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.025598000007448718
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.007580299992696382,
+            "move": 0.00031230000604409724,
+            "root": 0.00025630000163801014,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.013851100011379458
+          },
+          {
+            "fragments": 0.007514099997933954,
+            "move": 0.00028279999969527125,
+            "root": 0.0002167999919038266,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.01335970000945963
+          },
+          {
+            "fragments": 0.007000800003879704,
+            "move": 0.0002793000021483749,
+            "root": 0.00020219999714754522,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.013997500005643815
+          }
+        ]
+      }
+    },
+    {
+      "start": 1600001,
+      "width": 512,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1600001 AND o.o_orderkey < 1600513",
+      "result": {
+        "n": 128,
+        "customer_key_sum": 8605873
+      },
+      "estimated_costs": {
+        "sqlite<-duckdb": 33191314.645290855,
+        "datafusion": 5461854.462242138,
+        "sqlite<-datafusion": 33191314.645290855,
+        "duckdb": 5461854.462242138
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.2478421999985585,
+            "move": 0.0014342999929795042,
+            "root": 0.035627300007035956,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2917775999958394
+          },
+          {
+            "fragments": 0.21918120000918861,
+            "move": 0.0017144000012194738,
+            "root": 0.048603899995214306,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.27553590000024997
+          },
+          {
+            "fragments": 0.2068948999949498,
+            "move": 0.0015031999937491491,
+            "root": 0.04002680000849068,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2552399999985937
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.21442319999914616,
+            "move": 0.00014989999181125313,
+            "root": 0.011603199993260205,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2345735999988392
+          },
+          {
+            "fragments": 0.20644890000403393,
+            "move": 0.00014430000737775117,
+            "root": 0.011902600002940744,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.22443400000338443
+          },
+          {
+            "fragments": 0.21942890000354964,
+            "move": 0.00015350000467151403,
+            "root": 0.011662500008242205,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.23688720000791363
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.023725999999442138,
+            "move": 0.0007709000055911019,
+            "root": 0.0006105000065872446,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.035093400001642294
+          },
+          {
+            "fragments": 0.01947949999885168,
+            "move": 0.0005422000103862956,
+            "root": 0.0004008999967481941,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.026584699997329153
+          },
+          {
+            "fragments": 0.02205280000634957,
+            "move": 0.0009472999954596162,
+            "root": 0.00043590000132098794,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.03197540000837762
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.0092984999937471,
+            "move": 0.0005188999930396676,
+            "root": 0.00045870000030845404,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.01719869999215007
+          },
+          {
+            "fragments": 0.009901400000671856,
+            "move": 0.000534699996933341,
+            "root": 0.0003915999986929819,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.018867100006900728
+          },
+          {
+            "fragments": 0.010551499988650903,
+            "move": 0.0005377000052249059,
+            "root": 0.0004301000008126721,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.018436900005326606
+          }
+        ]
+      }
+    },
+    {
+      "start": 1600001,
+      "width": 131072,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1600001 AND o.o_orderkey < 1731073",
+      "result": {
+        "n": 32768,
+        "customer_key_sum": 2470778652
+      },
+      "estimated_costs": {
+        "duckdb": 5509726.467319472,
+        "sqlite<-duckdb": 35225874.86107754,
+        "sqlite<-datafusion": 35225874.86107754,
+        "datafusion": 5509726.467319472
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.21438349998788908,
+            "move": 0.0015605000080540776,
+            "root": 0.050918100008857436,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.27264049999939743
+          },
+          {
+            "fragments": 0.21549610000511166,
+            "move": 0.0012686000118264928,
+            "root": 0.04721250000875443,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.27122120000422
+          },
+          {
+            "fragments": 0.23103379999520257,
+            "move": 0.0028435999993234873,
+            "root": 0.04424970000400208,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2862485000077868
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.21207509998930618,
+            "move": 0.00013309999485500157,
+            "root": 0.016590800005360506,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.23942889999307226
+          },
+          {
+            "fragments": 0.21992639999371022,
+            "move": 0.00010699999984353781,
+            "root": 0.012384799993014894,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.23940950000542216
+          },
+          {
+            "fragments": 0.19591120000404771,
+            "move": 0.0001736999984132126,
+            "root": 0.016681599998264574,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2223837000055937
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.019298400002298877,
+            "move": 0.07109340000897646,
+            "root": 0.042438999997102655,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.14085599999816623
+          },
+          {
+            "fragments": 0.021841099995072,
+            "move": 0.0780116999958409,
+            "root": 0.0417170000000624,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.148475399997551
+          },
+          {
+            "fragments": 0.01756159999058582,
+            "move": 0.07651919999625534,
+            "root": 0.034526700008427724,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.13473370000428986
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.010405199995147996,
+            "move": 0.060568799992324784,
+            "root": 0.04386410000734031,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.12311170001339633
+          },
+          {
+            "fragments": 0.01140980000491254,
+            "move": 0.0765047000022605,
+            "root": 0.04111920000286773,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.13846750000084285
+          },
+          {
+            "fragments": 0.01042230000894051,
+            "move": 0.05830809999315534,
+            "root": 0.04340280000178609,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.11817580000206362
+          }
+        ]
+      }
+    },
+    {
+      "start": 2000001,
+      "width": 131072,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 2000001 AND o.o_orderkey < 2131073",
+      "result": {
+        "n": 32768,
+        "customer_key_sum": 2451672445
+      },
+      "estimated_costs": {
+        "sqlite<-datafusion": 38440189.18251556,
+        "datafusion": 5585357.392529778,
+        "duckdb": 5585357.392529778,
+        "sqlite<-duckdb": 38440189.18251556
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.19073699999717064,
+            "move": 0.0020072000043001026,
+            "root": 0.04651900001044851,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.24859719999949448
+          },
+          {
+            "fragments": 0.19963599999027792,
+            "move": 0.001991099998122081,
+            "root": 0.04067790000408422,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.24908480000158306
+          },
+          {
+            "fragments": 0.1883032999903662,
+            "move": 0.0011733999999705702,
+            "root": 0.03595010000572074,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.23097630000847857
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.20438629999989644,
+            "move": 0.00013869999384041876,
+            "root": 0.012160900005255826,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.22451879999425728
+          },
+          {
+            "fragments": 0.16430030000628904,
+            "move": 9.719999798107892e-05,
+            "root": 0.011234800011152402,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18280049999884795
+          },
+          {
+            "fragments": 0.1819584000040777,
+            "move": 0.00012670000432990491,
+            "root": 0.015092000001459382,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20614419999765232
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.016807799998787232,
+            "move": 0.05483970000932459,
+            "root": 0.04110590000345837,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.12109800000325777
+          },
+          {
+            "fragments": 0.020202699990477413,
+            "move": 0.06178479999653064,
+            "root": 0.0342300000047544,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.12305239999841433
+          },
+          {
+            "fragments": 0.020352199993794784,
+            "move": 0.07775549999496434,
+            "root": 0.04058810000424273,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.14484999999694992
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.009427000011783093,
+            "move": 0.0699222999974154,
+            "root": 0.047854499993263744,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.13575079999282025
+          },
+          {
+            "fragments": 0.009587299995473586,
+            "move": 0.05470910000440199,
+            "root": 0.043902699995669536,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.11556180000479799
+          },
+          {
+            "fragments": 0.008203000004868954,
+            "move": 0.06138970000029076,
+            "root": 0.034265599999343976,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.11113569998997264
+          }
+        ]
+      }
+    },
+    {
+      "start": 1,
+      "width": 1048576,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1 AND o.o_orderkey < 1048577",
+      "result": {
+        "n": 262144,
+        "customer_key_sum": 19631972920
+      },
+      "estimated_costs": {
+        "sqlite<-duckdb": 30532243.713707283,
+        "sqlite<-datafusion": 30532243.713707283,
+        "duckdb": 5399288.087381348,
+        "datafusion": 5399288.087381348
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.14188299998932052,
+            "move": 0.0010055000020656735,
+            "root": 0.045967500002007,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19432949999463744
+          },
+          {
+            "fragments": 0.1473491000069771,
+            "move": 0.000988400002825074,
+            "root": 0.0367404999997234,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19064270000671968
+          },
+          {
+            "fragments": 0.13307690000510775,
+            "move": 0.0012295999913476408,
+            "root": 0.043723800001316704,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18274879999808036
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.16314859999693,
+            "move": 0.00010720000136643648,
+            "root": 0.030423500007600524,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19883899998967536
+          },
+          {
+            "fragments": 0.14302479999605566,
+            "move": 0.00012719999358523637,
+            "root": 0.025016300001880154,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17284610000206158
+          },
+          {
+            "fragments": 0.1487213999935193,
+            "move": 0.0001711999939288944,
+            "root": 0.024762000000919215,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1782668000087142
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.0224846999917645,
+            "move": 0.4755755000078352,
+            "root": 0.2532933999900706,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.7572635999968043
+          },
+          {
+            "fragments": 0.01874510000925511,
+            "move": 0.44098769999982323,
+            "root": 0.2288066000037361,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6938679999875603
+          },
+          {
+            "fragments": 0.023920499996165745,
+            "move": 0.43391690000134986,
+            "root": 0.23092089999408927,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6947212000086438
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.014966200003982522,
+            "move": 0.4174319000012474,
+            "root": 0.19185099999594968,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.6301455000066198
+          },
+          {
+            "fragments": 0.017314600001554936,
+            "move": 0.4331813000026159,
+            "root": 0.2569704999914393,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.71476740000071
+          },
+          {
+            "fragments": 0.01613599999109283,
+            "move": 0.4142349000030663,
+            "root": 0.213362499998766,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.6500085000006948
+          }
+        ]
+      }
+    },
+    {
+      "start": 800001,
+      "width": 512,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 800001 AND o.o_orderkey < 800513",
+      "result": {
+        "n": 128,
+        "customer_key_sum": 10151842
+      },
+      "estimated_costs": {
+        "datafusion": 5221888.582253518,
+        "sqlite<-duckdb": 22992764.745774508,
+        "duckdb": 5221888.582253518,
+        "sqlite<-datafusion": 22992764.745774508
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.16334540001116693,
+            "move": 0.00112599998828955,
+            "root": 0.03476280000177212,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20503690000623465
+          },
+          {
+            "fragments": 0.15624570001091342,
+            "move": 0.0011092999920947477,
+            "root": 0.028988000005483627,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19227239998872392
+          },
+          {
+            "fragments": 0.1609383000031812,
+            "move": 0.001505899999756366,
+            "root": 0.029853900006855838,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19862300000386313
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.15331350000633392,
+            "move": 9.679999493528157e-05,
+            "root": 0.012168899993412197,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1702538999961689
+          },
+          {
+            "fragments": 0.17933590000029653,
+            "move": 8.600000001024455e-05,
+            "root": 0.010676999998395331,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19491689999995288
+          },
+          {
+            "fragments": 0.14084259999799542,
+            "move": 8.97999998414889e-05,
+            "root": 0.009039399999892339,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.15596420000656508
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.013883199993870221,
+            "move": 0.0005133000086061656,
+            "root": 0.000335300006554462,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.01990559999831021
+          },
+          {
+            "fragments": 0.01998529999400489,
+            "move": 0.0005623000033665448,
+            "root": 0.0003939000016544014,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.028052300011040643
+          },
+          {
+            "fragments": 0.014228800006094389,
+            "move": 0.0007759000000078231,
+            "root": 0.0003597000031732023,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.022366599994711578
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.007827599998563528,
+            "move": 0.00044129999878350645,
+            "root": 0.00040080001053866,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.013876600001822226
+          },
+          {
+            "fragments": 0.009390999999595806,
+            "move": 0.0006635000027017668,
+            "root": 0.00048519999836571515,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.017762700008461252
+          },
+          {
+            "fragments": 0.008023900008993223,
+            "move": 0.00044689999776892364,
+            "root": 0.0003956000000471249,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.01415959998848848
+          }
+        ]
+      }
+    },
+    {
+      "start": 1,
+      "width": 512,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1 AND o.o_orderkey < 513",
+      "result": {
+        "n": 128,
+        "customer_key_sum": 9044985
+      },
+      "estimated_costs": {
+        "datafusion": 4875256.000042667,
+        "duckdb": 4875256.000042667,
+        "sqlite<-duckdb": 8260880.0018133335,
+        "sqlite<-datafusion": 8260880.0018133335
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.15013120000367053,
+            "move": 0.0011743999930331483,
+            "root": 0.03502250000019558,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19147150000208057
+          },
+          {
+            "fragments": 0.15893060000962578,
+            "move": 0.0010426999942865223,
+            "root": 0.027904099988518283,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19264159999147523
+          },
+          {
+            "fragments": 0.1455219999916153,
+            "move": 0.00116379999963101,
+            "root": 0.029598900000564754,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18159100000048056
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1578880000015488,
+            "move": 9.890001092571765e-05,
+            "root": 0.009454999992158264,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17294180000317283
+          },
+          {
+            "fragments": 0.14033870000275783,
+            "move": 0.00012719999358523637,
+            "root": 0.009721700000227429,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.15475980000337586
+          },
+          {
+            "fragments": 0.13344859999779146,
+            "move": 8.739999611862004e-05,
+            "root": 0.008151200003339909,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1461194000003161
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.013794300000881776,
+            "move": 0.00047250000352505594,
+            "root": 0.00037179999344516546,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.019799200003035367
+          },
+          {
+            "fragments": 0.014809800006332807,
+            "move": 0.000481100010802038,
+            "root": 0.0003662999952211976,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.021021599997766316
+          },
+          {
+            "fragments": 0.014657100007752888,
+            "move": 0.00044949998846277595,
+            "root": 0.00033370000892318785,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.020850100001553074
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.010226600003079511,
+            "move": 0.0004639999970095232,
+            "root": 0.000335300006554462,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.017548399991937913
+          },
+          {
+            "fragments": 0.0076071999937994406,
+            "move": 0.0004305000038584694,
+            "root": 0.0003074999985983595,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.013663000005180947
+          },
+          {
+            "fragments": 0.006834500003606081,
+            "move": 0.00043369999912101775,
+            "root": 0.0003298999945400283,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.012429300011717714
+          }
+        ]
+      }
+    },
+    {
+      "start": 400001,
+      "width": 1048576,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 400001 AND o.o_orderkey < 1448577",
+      "result": {
+        "n": 262144,
+        "customer_key_sum": 19655642303
+      },
+      "estimated_costs": {
+        "datafusion": 5551002.237952727,
+        "sqlite<-datafusion": 36980095.11299091,
+        "sqlite<-duckdb": 36980095.11299091,
+        "duckdb": 5551002.237952727
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.168416000000434,
+            "move": 0.0010737000120570883,
+            "root": 0.04028159999870695,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21456079999916255
+          },
+          {
+            "fragments": 0.15618330000143033,
+            "move": 0.00117790000513196,
+            "root": 0.04688220001116861,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2092384999996284
+          },
+          {
+            "fragments": 0.17674839998653624,
+            "move": 0.0011612999951466918,
+            "root": 0.04417950000788551,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.22845070000039414
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.15828620000684168,
+            "move": 9.549999958835542e-05,
+            "root": 0.026172400001087226,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18952030000218656
+          },
+          {
+            "fragments": 0.17663729999912903,
+            "move": 0.00013470000703819096,
+            "root": 0.026217399994493462,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20959290000610054
+          },
+          {
+            "fragments": 0.17056030000094324,
+            "move": 0.0001241000136360526,
+            "root": 0.024350699997739866,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20133150000765454
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.021405400009825826,
+            "move": 0.4342088999983389,
+            "root": 0.22371530000236817,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6866797999973642
+          },
+          {
+            "fragments": 0.02165350000723265,
+            "move": 0.41180860000895336,
+            "root": 0.29035100000328384,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.7309515999950236
+          },
+          {
+            "fragments": 0.021411800000350922,
+            "move": 0.4699366999993799,
+            "root": 0.24099409999325871,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.738848599998164
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.020302899996750057,
+            "move": 0.5379685999942012,
+            "root": 0.22035350000078324,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.7871328000037465
+          },
+          {
+            "fragments": 0.0161692999972729,
+            "move": 0.3900636000034865,
+            "root": 0.19788859999971464,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.610061700004735
+          },
+          {
+            "fragments": 0.016011999992770143,
+            "move": 0.45984939999470953,
+            "root": 0.22838850000698585,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.7106618000107119
+          }
+        ]
+      }
+    },
+    {
+      "start": 1,
+      "width": 32,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1 AND o.o_orderkey < 33",
+      "result": {
+        "n": 8,
+        "customer_key_sum": 644296
+      },
+      "estimated_costs": {
+        "sqlite<-duckdb": 8250680.000113333,
+        "duckdb": 4875016.000002666,
+        "sqlite<-datafusion": 8250680.000113333,
+        "datafusion": 4875016.000002666
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.14215390000026673,
+            "move": 0.001040499992086552,
+            "root": 0.02746379999734927,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17531880000024103
+          },
+          {
+            "fragments": 0.13203280000016093,
+            "move": 0.0010525999969104305,
+            "root": 0.028858300007414073,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1670447999931639
+          },
+          {
+            "fragments": 0.1491881999972975,
+            "move": 0.0011031000030925497,
+            "root": 0.032035299998824485,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18689729999459814
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1527117000077851,
+            "move": 0.0001112000027205795,
+            "root": 0.009153700011665933,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16673879999143537
+          },
+          {
+            "fragments": 0.15002870000898838,
+            "move": 9.40999889280647e-05,
+            "root": 0.009929899999406189,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1653370999993058
+          },
+          {
+            "fragments": 0.18742429999110755,
+            "move": 9.660000796429813e-05,
+            "root": 0.011225900001591071,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20339059999969322
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.014304399999673478,
+            "move": 0.00030870000773575157,
+            "root": 0.0002125000028172508,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.020713800011435524
+          },
+          {
+            "fragments": 0.018758899997919798,
+            "move": 0.0004050999996252358,
+            "root": 0.00026929999876301736,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.026105299999471754
+          },
+          {
+            "fragments": 0.015786899995873682,
+            "move": 0.0003226999979233369,
+            "root": 0.00019180000526830554,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.023196100009954534
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.009889199995086528,
+            "move": 0.00027039999258704484,
+            "root": 0.0002677000011317432,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.01566060000914149
+          },
+          {
+            "fragments": 0.0071739999984856695,
+            "move": 0.00031919998582452536,
+            "root": 0.000258700005360879,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.014632499995059334
+          },
+          {
+            "fragments": 0.007823399995686486,
+            "move": 0.0003037999995285645,
+            "root": 0.00021240000205580145,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.013484999988577329
+          }
+        ]
+      }
+    },
+    {
+      "start": 1600001,
+      "width": 1048576,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1600001 AND o.o_orderkey < 2648577",
+      "result": {
+        "n": 262144,
+        "customer_key_sum": 19667925261
+      },
+      "estimated_costs": {
+        "sqlite<-duckdb": 49523647.044174545,
+        "sqlite<-datafusion": 49523647.044174545,
+        "datafusion": 5846144.636333519,
+        "duckdb": 5846144.636333519
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.16085169999860227,
+            "move": 0.001636699991649948,
+            "root": 0.048946200011414476,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2200408999924548
+          },
+          {
+            "fragments": 0.14143930000136606,
+            "move": 0.0010886999953072518,
+            "root": 0.040601800006697886,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18776460000663064
+          },
+          {
+            "fragments": 0.1572102000063751,
+            "move": 0.0010320000001229346,
+            "root": 0.03479740000329912,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1980117000057362
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.15289250000205357,
+            "move": 0.000115999995614402,
+            "root": 0.0180127000057837,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17578869999852031
+          },
+          {
+            "fragments": 0.1776848000008613,
+            "move": 0.00013970000145491213,
+            "root": 0.02627560000109952,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20908509999571834
+          },
+          {
+            "fragments": 0.16535080000176094,
+            "move": 0.00019320000137668103,
+            "root": 0.02038699999684468,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19354210000892635
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.020000100004835986,
+            "move": 0.3776077999937115,
+            "root": 0.20199759998649824,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6057657999917865
+          },
+          {
+            "fragments": 0.01910949999000877,
+            "move": 0.44611190000432543,
+            "root": 0.24154089999501593,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.7129018999985419
+          },
+          {
+            "fragments": 0.020353999992948957,
+            "move": 0.37200239999219775,
+            "root": 0.23629409998829942,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6339136000024155
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.010392700001830235,
+            "move": 0.40474759999779053,
+            "root": 0.2501176999940071,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.6723602999991272
+          },
+          {
+            "fragments": 0.01209069999458734,
+            "move": 0.4285853000037605,
+            "root": 0.20088220000616275,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.6476742000086233
+          },
+          {
+            "fragments": 0.013596399992820807,
+            "move": 0.4330608000018401,
+            "root": 0.2710637999989558,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.7256673999945633
+          }
+        ]
+      }
+    },
+    {
+      "start": 800001,
+      "width": 1048576,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 800001 AND o.o_orderkey < 1848577",
+      "result": {
+        "n": 262144,
+        "customer_key_sum": 19669184373
+      },
+      "estimated_costs": {
+        "duckdb": 5676049.712968549,
+        "sqlite<-duckdb": 42294612.80116332,
+        "sqlite<-datafusion": 42294612.80116332,
+        "datafusion": 5676049.712968549
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.20013660000404343,
+            "move": 0.0018092999962391332,
+            "root": 0.04896990000270307,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2565116999903694
+          },
+          {
+            "fragments": 0.19874680000066292,
+            "move": 0.0011572999937925488,
+            "root": 0.041468399998848327,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.24675949999073055
+          },
+          {
+            "fragments": 0.4189279000129318,
+            "move": 0.0013518000050680712,
+            "root": 0.05522979999659583,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.4826850000099512
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.14684840000700206,
+            "move": 0.00010219999239780009,
+            "root": 0.02590269999927841,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17774899999494664
+          },
+          {
+            "fragments": 0.17662160001054872,
+            "move": 0.0001357000001007691,
+            "root": 0.0660003999946639,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2513922999933129
+          },
+          {
+            "fragments": 0.16539770000963472,
+            "move": 0.00010340000153519213,
+            "root": 0.02674150001257658,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19749969999247696
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.020901899988530204,
+            "move": 0.45332269999198616,
+            "root": 0.24262129999988247,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.7243894999992335
+          },
+          {
+            "fragments": 0.022520699989399873,
+            "move": 0.42923410001094453,
+            "root": 0.230179300007876,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6875981000048341
+          },
+          {
+            "fragments": 0.025770699998247437,
+            "move": 0.5140915000083623,
+            "root": 0.23932810001133475,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.785660800000187
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.019381799997063354,
+            "move": 0.5625674000038998,
+            "root": 0.3120109000010416,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.9005821000027936
+          },
+          {
+            "fragments": 0.016348399993148632,
+            "move": 0.4690329000004567,
+            "root": 0.2500642999948468,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.7444370000011986
+          },
+          {
+            "fragments": 0.0181940000038594,
+            "move": 0.48333679999632295,
+            "root": 0.2714233000006061,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.7802099000109592
+          }
+        ]
+      }
+    },
+    {
+      "start": 1200001,
+      "width": 32,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1200001 AND o.o_orderkey < 1200033",
+      "result": {
+        "n": 8,
+        "customer_key_sum": 575818
+      },
+      "estimated_costs": {
+        "datafusion": 5355012.860001607,
+        "sqlite<-duckdb": 28650546.55006828,
+        "duckdb": 5355012.860001607,
+        "sqlite<-datafusion": 28650546.55006828
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.171973499993328,
+            "move": 0.0012462000013329089,
+            "root": 0.027724599989596754,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20703409999259748
+          },
+          {
+            "fragments": 0.16270290000829846,
+            "move": 0.001282599987462163,
+            "root": 0.03145699999004137,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2037953999970341
+          },
+          {
+            "fragments": 0.15413559999433346,
+            "move": 0.0010448999964864925,
+            "root": 0.03245140000944957,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1928831999975955
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1748010000010254,
+            "move": 9.040000441018492e-05,
+            "root": 0.013361300007090904,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19565290000173263
+          },
+          {
+            "fragments": 0.15288779999536928,
+            "move": 0.00010239999392069876,
+            "root": 0.011223699999391101,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17006940000283066
+          },
+          {
+            "fragments": 0.1747356999985641,
+            "move": 0.00010069999552797526,
+            "root": 0.012628399999812245,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19244839999009855
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.014999000006355345,
+            "move": 0.0005005999992135912,
+            "root": 0.00025299999106209725,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.021088900000904687
+          },
+          {
+            "fragments": 0.018581900003482588,
+            "move": 0.0004870999982813373,
+            "root": 0.00031450000824406743,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.026859899997361936
+          },
+          {
+            "fragments": 0.014936599996872246,
+            "move": 0.00032720000308472663,
+            "root": 0.0003584000078262761,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.023027699993690476
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.009106099998462014,
+            "move": 0.00031429999216925353,
+            "root": 0.00020140000560786575,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.018757500001811422
+          },
+          {
+            "fragments": 0.01002169999992475,
+            "move": 0.00029490000451914966,
+            "root": 0.00023099999816622585,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.017552200006321073
+          },
+          {
+            "fragments": 0.006962899991776794,
+            "move": 0.00027990000671707094,
+            "root": 0.00017769999976735562,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.012648499992792495
+          }
+        ]
+      }
+    },
+    {
+      "start": 2000001,
+      "width": 32,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 2000001 AND o.o_orderkey < 2000033",
+      "result": {
+        "n": 8,
+        "customer_key_sum": 505750
+      },
+      "estimated_costs": {
+        "duckdb": 5541677.3888897775,
+        "sqlite<-duckdb": 36583789.02781556,
+        "datafusion": 5541677.3888897775,
+        "sqlite<-datafusion": 36583789.02781556
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.13845680000667926,
+            "move": 0.001002599994535558,
+            "root": 0.028776299994206056,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17342540000390727
+          },
+          {
+            "fragments": 0.15295859999605455,
+            "move": 0.001200700004119426,
+            "root": 0.02858919999562204,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1874480999977095
+          },
+          {
+            "fragments": 0.1519931000075303,
+            "move": 0.0016783000028226525,
+            "root": 0.030110099993180484,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19059589999960735
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1469541999977082,
+            "move": 8.81000014487654e-05,
+            "root": 0.009721000009449199,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16166399999929126
+          },
+          {
+            "fragments": 0.14456980000250041,
+            "move": 9.68000094871968e-05,
+            "root": 0.01026609999826178,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16035540000302717
+          },
+          {
+            "fragments": 0.1987533999927109,
+            "move": 0.00010769999062176794,
+            "root": 0.012831899992306717,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21910940000088885
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.015338500001234934,
+            "move": 0.00030189999961294234,
+            "root": 0.00020059999951627105,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.04463140000007115
+          },
+          {
+            "fragments": 0.018319399998290464,
+            "move": 0.0003755000070668757,
+            "root": 0.00021160001051612198,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.02575570000044536
+          },
+          {
+            "fragments": 0.016613200001302175,
+            "move": 0.0004352000105427578,
+            "root": 0.00029519999225158244,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.026559700010693632
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.00859409999975469,
+            "move": 0.00029999999969732016,
+            "root": 0.00020769999537151307,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.014044499999727122
+          },
+          {
+            "fragments": 0.009052499997778796,
+            "move": 0.0003766000008909032,
+            "root": 0.0002590999938547611,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.017858899998827837
+          },
+          {
+            "fragments": 0.0070143000048119575,
+            "move": 0.0002736999886110425,
+            "root": 0.00017980000120587647,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.012562099989736453
+          }
+        ]
+      }
+    },
+    {
+      "start": 1200001,
+      "width": 131072,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1200001 AND o.o_orderkey < 1331073",
+      "result": {
+        "n": 32768,
+        "customer_key_sum": 2469886359
+      },
+      "estimated_costs": {
+        "sqlite<-duckdb": 30878226.828528315,
+        "duckdb": 5407428.866553607,
+        "datafusion": 5407428.866553607,
+        "sqlite<-datafusion": 30878226.828528315
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.16264950000913814,
+            "move": 0.0014146000030450523,
+            "root": 0.03292160001001321,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20244819999788888
+          },
+          {
+            "fragments": 0.14789880000171252,
+            "move": 0.0014965000009397045,
+            "root": 0.028237399994395673,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18309489999955986
+          },
+          {
+            "fragments": 0.14949939999496564,
+            "move": 0.0010119000071426854,
+            "root": 0.03012759999546688,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1860090999980457
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.18580720000318252,
+            "move": 0.00011890000314451754,
+            "root": 0.012880199996288866,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20381259999703616
+          },
+          {
+            "fragments": 0.17419959999097046,
+            "move": 0.00012460000289138407,
+            "root": 0.012386499991407618,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19278329999360722
+          },
+          {
+            "fragments": 0.19589749998704065,
+            "move": 9.300000965595245e-05,
+            "root": 0.009125500000664033,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20955770000000484
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.018268599989823997,
+            "move": 0.05794120000791736,
+            "root": 0.033702200002153404,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.1161498000001302
+          },
+          {
+            "fragments": 0.015551299991784617,
+            "move": 0.07996509999793489,
+            "root": 0.03574089999892749,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.13778870001260657
+          },
+          {
+            "fragments": 0.014527699997415766,
+            "move": 0.04763450000609737,
+            "root": 0.02924669999629259,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.09653049999906216
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.008184599995729513,
+            "move": 0.05470029999560211,
+            "root": 0.029373199999099597,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.097939100000076
+          },
+          {
+            "fragments": 0.007376300010946579,
+            "move": 0.0486590999935288,
+            "root": 0.02499099999840837,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.08754939999198541
+          },
+          {
+            "fragments": 0.010080200008815154,
+            "move": 0.04696749999129679,
+            "root": 0.027271599989035167,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.08978449999995064
+          }
+        ]
+      }
+    },
+    {
+      "start": 800001,
+      "width": 131072,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 800001 AND o.o_orderkey < 931073",
+      "result": {
+        "n": 32768,
+        "customer_key_sum": 2451525981
+      },
+      "estimated_costs": {
+        "datafusion": 5278464.590232186,
+        "sqlite<-datafusion": 25397245.084867887,
+        "duckdb": 5278464.590232186,
+        "sqlite<-duckdb": 25397245.084867887
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.15443180000875145,
+            "move": 0.0010760000004665926,
+            "root": 0.03619020000041928,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19656599999871105
+          },
+          {
+            "fragments": 0.1609901999909198,
+            "move": 0.0011576999968383461,
+            "root": 0.03174750000471249,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2000858999963384
+          },
+          {
+            "fragments": 0.16530730000522453,
+            "move": 0.0015125000063562766,
+            "root": 0.0354215999977896,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2089315000048373
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1570860000065295,
+            "move": 0.0001036000030580908,
+            "root": 0.01116909999109339,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1731943000049796
+          },
+          {
+            "fragments": 0.15356400000746362,
+            "move": 0.00011959999392274767,
+            "root": 0.010472399997524917,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1691144000069471
+          },
+          {
+            "fragments": 0.158045400006813,
+            "move": 9.600000339560211e-05,
+            "root": 0.010591499987640418,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17427449999377131
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.018174299999373034,
+            "move": 0.06263299999409355,
+            "root": 0.028657300004852004,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.114885899994988
+          },
+          {
+            "fragments": 0.015735499997390434,
+            "move": 0.06565980000596028,
+            "root": 0.03087089999462478,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.11771540000336245
+          },
+          {
+            "fragments": 0.02084489999106154,
+            "move": 0.07606409999425523,
+            "root": 0.027022299997042865,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.13178130000596866
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.008140399993862957,
+            "move": 0.05488179999520071,
+            "root": 0.028243799999472685,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.0982654000108596
+          },
+          {
+            "fragments": 0.008372500000405125,
+            "move": 0.05529030000616331,
+            "root": 0.033576000001630746,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.10266560000309255
+          },
+          {
+            "fragments": 0.008282800001325086,
+            "move": 0.051874700002372265,
+            "root": 0.031200199999148026,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.09684919999563135
+          }
+        ]
+      }
+    },
+    {
+      "start": 1200001,
+      "width": 8192,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1200001 AND o.o_orderkey < 1208193",
+      "result": {
+        "n": 2048,
+        "customer_key_sum": 153499184
+      },
+      "estimated_costs": {
+        "duckdb": 5358276.860409606,
+        "sqlite<-duckdb": 28789266.567408286,
+        "sqlite<-datafusion": 28789266.567408286,
+        "datafusion": 5358276.860409606
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.15775829998892732,
+            "move": 0.0016936000029090792,
+            "root": 0.028085800004191697,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1922908999986248
+          },
+          {
+            "fragments": 0.14041330000327434,
+            "move": 0.0011153000086778775,
+            "root": 0.029473499991581775,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1755949999933364
+          },
+          {
+            "fragments": 0.14969199999177363,
+            "move": 0.0011355999886291102,
+            "root": 0.027548500002012588,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18596550000074785
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1390324999956647,
+            "move": 8.830000297166407e-05,
+            "root": 0.011984199998551048,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1778141999966465
+          },
+          {
+            "fragments": 0.14369969999825116,
+            "move": 0.0001024999946821481,
+            "root": 0.009308799999416806,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.15775549999671057
+          },
+          {
+            "fragments": 0.1649466999951983,
+            "move": 9.519999730400741e-05,
+            "root": 0.009969199993065558,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20044299999426585
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.01422189999721013,
+            "move": 0.002998199997819029,
+            "root": 0.0018540999881224707,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.023993099996005185
+          },
+          {
+            "fragments": 0.01938440000230912,
+            "move": 0.002972399990539998,
+            "root": 0.0019131000008201227,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.031250700005330145
+          },
+          {
+            "fragments": 0.015867800000705756,
+            "move": 0.004052499993122183,
+            "root": 0.0029720000020461157,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.03001270000822842
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.007013999987975694,
+            "move": 0.003191099996911362,
+            "root": 0.00228320001042448,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.01817500000470318
+          },
+          {
+            "fragments": 0.010136099997907877,
+            "move": 0.0028599999932339415,
+            "root": 0.002381400001468137,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.02120110001123976
+          },
+          {
+            "fragments": 0.012098899998818524,
+            "move": 0.0029175999952713028,
+            "root": 0.001880900003015995,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.02377359999809414
+          }
+        ]
+      }
+    },
+    {
+      "start": 1600001,
+      "width": 8192,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1600001 AND o.o_orderkey < 1608193",
+      "result": {
+        "n": 2048,
+        "customer_key_sum": 151913914
+      },
+      "estimated_costs": {
+        "duckdb": 5464670.462540804,
+        "datafusion": 5464670.462540804,
+        "sqlite<-duckdb": 33310994.657984186,
+        "sqlite<-datafusion": 33310994.657984186
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.15927550000196788,
+            "move": 0.0012124999921070412,
+            "root": 0.02472729999863077,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19099860001006164
+          },
+          {
+            "fragments": 0.1729975999915041,
+            "move": 0.0010938000050373375,
+            "root": 0.027859299996634945,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20668220000516158
+          },
+          {
+            "fragments": 0.15268680000735912,
+            "move": 0.0015375000075437129,
+            "root": 0.02846670000872109,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19048079999629408
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.17994039999030065,
+            "move": 9.589998808223754e-05,
+            "root": 0.010730800000601448,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19554420000349637
+          },
+          {
+            "fragments": 0.17645549999724608,
+            "move": 9.499999578110874e-05,
+            "root": 0.010222800003248267,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1940930999990087
+          },
+          {
+            "fragments": 0.16227749999961816,
+            "move": 0.00010779999138321728,
+            "root": 0.011539099999936298,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17954159999499097
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.016066600001067854,
+            "move": 0.003129000004264526,
+            "root": 0.002398999989964068,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.027195400005439296
+          },
+          {
+            "fragments": 0.018572700006188825,
+            "move": 0.004934500000672415,
+            "root": 0.002555200000642799,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.03267970000160858
+          },
+          {
+            "fragments": 0.016357400003471412,
+            "move": 0.0030703000084031373,
+            "root": 0.0025766000035218894,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.027960799998254515
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.008297799999127164,
+            "move": 0.0030835999932605773,
+            "root": 0.0020141999993938953,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.018722300010267645
+          },
+          {
+            "fragments": 0.007073599990690127,
+            "move": 0.00361660000635311,
+            "root": 0.0019855999998981133,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.01884980000613723
+          },
+          {
+            "fragments": 0.007245900007546879,
+            "move": 0.0030159000016283244,
+            "root": 0.002036599995335564,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.01806879999639932
+          }
+        ]
+      }
+    },
+    {
+      "start": 1200001,
+      "width": 1048576,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1200001 AND o.o_orderkey < 2248577",
+      "result": {
+        "n": 262144,
+        "customer_key_sum": 19663781273
+      },
+      "estimated_costs": {
+        "sqlite<-duckdb": 46475796.77822453,
+        "sqlite<-datafusion": 46475796.77822453,
+        "duckdb": 5774430.512428813,
+        "datafusion": 5774430.512428813
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.16429640000569634,
+            "move": 0.0011335000017425045,
+            "root": 0.03695720000541769,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20761640000273474
+          },
+          {
+            "fragments": 0.151924699996016,
+            "move": 0.0010836000001290813,
+            "root": 0.05122059999848716,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2103200999990804
+          },
+          {
+            "fragments": 0.14737849999801256,
+            "move": 0.001073999999789521,
+            "root": 0.04383740000776015,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1972273999999743
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1543054000067059,
+            "move": 0.00013290000788401812,
+            "root": 0.028049900007317774,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18780640000477433
+          },
+          {
+            "fragments": 0.14410180000413675,
+            "move": 8.199999865610152e-05,
+            "root": 0.025146300002234057,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17410370000288822
+          },
+          {
+            "fragments": 0.15929499999037944,
+            "move": 0.00010930000280495733,
+            "root": 0.02911580000363756,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1933145999937551
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.021091800008434802,
+            "move": 0.4339963000093121,
+            "root": 0.20002910000039265,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6607220000005327
+          },
+          {
+            "fragments": 0.024325299993506633,
+            "move": 0.43722260001231916,
+            "root": 0.2222648000024492,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6908273000008194
+          },
+          {
+            "fragments": 0.019449999992502853,
+            "move": 0.4670598000084283,
+            "root": 0.2399466999922879,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.7321372000005795
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.015857299993513152,
+            "move": 0.4061472000030335,
+            "root": 0.22965780000959057,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.6578571000136435
+          },
+          {
+            "fragments": 0.013167899989639409,
+            "move": 0.43307179999828804,
+            "root": 0.21586810000007972,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.6677051000006031
+          },
+          {
+            "fragments": 0.018496100004995242,
+            "move": 0.4693016999954125,
+            "root": 0.2243122000072617,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.7185263999999734
+          }
+        ]
+      }
+    },
+    {
+      "start": 400001,
+      "width": 8192,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 400001 AND o.o_orderkey < 408193",
+      "result": {
+        "n": 2048,
+        "customer_key_sum": 152817450
+      },
+      "estimated_costs": {
+        "duckdb": 5065489.629480538,
+        "datafusion": 5065489.629480538,
+        "sqlite<-datafusion": 16345809.252922859,
+        "sqlite<-duckdb": 16345809.252922859
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.16962670000793878,
+            "move": 0.0012374999932944775,
+            "root": 0.027919700005440973,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20373879998805933
+          },
+          {
+            "fragments": 0.16849730000831187,
+            "move": 0.0010212000051978976,
+            "root": 0.025340699998196214,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2001717999955872
+          },
+          {
+            "fragments": 0.1573194000084186,
+            "move": 0.001065699994796887,
+            "root": 0.02342649998900015,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18638819998886902
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.15922929999942426,
+            "move": 0.00011140000424347818,
+            "root": 0.00981040000624489,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17537029999948572
+          },
+          {
+            "fragments": 0.15489970000635367,
+            "move": 0.00010469999688211828,
+            "root": 0.010570300000836141,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17140720000315923
+          },
+          {
+            "fragments": 0.1410574000037741,
+            "move": 0.00010340000153519213,
+            "root": 0.009001999991596676,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.15607040000031702
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.014798699994571507,
+            "move": 0.005599799987976439,
+            "root": 0.002576299986685626,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.02885930000047665
+          },
+          {
+            "fragments": 0.017292500007897615,
+            "move": 0.0030160000023897737,
+            "root": 0.0027870999911101535,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.029309399993508123
+          },
+          {
+            "fragments": 0.013793399994028732,
+            "move": 0.002831499994499609,
+            "root": 0.0018985999922733754,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.02358490000187885
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.007792899996275082,
+            "move": 0.0030278999911388382,
+            "root": 0.0020029000006616116,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.018903400006820448
+          },
+          {
+            "fragments": 0.009782799999811687,
+            "move": 0.005358800000976771,
+            "root": 0.0023748999956296757,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.02416300000913907
+          },
+          {
+            "fragments": 0.007607699997606687,
+            "move": 0.0035266000049887225,
+            "root": 0.001979399996344,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.018825699997250922
+          }
+        ]
+      }
+    },
+    {
+      "start": 2000001,
+      "width": 1048576,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 2000001 AND o.o_orderkey < 3048577",
+      "result": {
+        "n": 262144,
+        "customer_key_sum": 19655924380
+      },
+      "estimated_costs": {
+        "sqlite<-duckdb": 51438163.599013336,
+        "datafusion": 5891192.084682667,
+        "duckdb": 5891192.084682667,
+        "sqlite<-datafusion": 51438163.599013336
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.16263600000820588,
+            "move": 0.0011326000094413757,
+            "root": 0.05128770000010263,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.22116090000781696
+          },
+          {
+            "fragments": 0.15224599999783095,
+            "move": 0.001018200011458248,
+            "root": 0.04078869998920709,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19930480000039097
+          },
+          {
+            "fragments": 0.18050799999036826,
+            "move": 0.0014544000005116686,
+            "root": 0.05672610001056455,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.24610100001154933
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1397620000061579,
+            "move": 0.00013139999646227807,
+            "root": 0.02436419999867212,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16913029999705032
+          },
+          {
+            "fragments": 0.17301249998854473,
+            "move": 0.00015069999790284783,
+            "root": 0.023184499994385988,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20129670000460465
+          },
+          {
+            "fragments": 0.1703611999982968,
+            "move": 0.00011949999316129833,
+            "root": 0.023480899995774962,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20165580000320915
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.02737330000672955,
+            "move": 0.5296623000031104,
+            "root": 0.23400409999885596,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.7989868000004208
+          },
+          {
+            "fragments": 0.01904820000345353,
+            "move": 0.37892119999742135,
+            "root": 0.23468800001137424,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6378276000032201
+          },
+          {
+            "fragments": 0.019442700009676628,
+            "move": 0.41794000001391396,
+            "root": 0.25317440000071656,
+            "moved_rows": 262144,
+            "moved_bytes": 4259842,
+            "total": 0.6960299000056693
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.013092900000629015,
+            "move": 0.3882200000080047,
+            "root": 0.19725019999896176,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.6041250999987824
+          },
+          {
+            "fragments": 0.016805299994302914,
+            "move": 0.4700488999951631,
+            "root": 0.25084169999172445,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.744754200000898
+          },
+          {
+            "fragments": 0.017629699999815784,
+            "move": 0.4859647999983281,
+            "root": 0.2550276000110898,
+            "moved_rows": 262144,
+            "moved_bytes": 4194304,
+            "total": 0.765243100002408
+          }
+        ]
+      }
+    },
+    {
+      "start": 1600001,
+      "width": 32,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1600001 AND o.o_orderkey < 1600033",
+      "result": {
+        "n": 8,
+        "customer_key_sum": 479389
+      },
+      "estimated_costs": {
+        "datafusion": 5461678.462223471,
+        "sqlite<-duckdb": 33183834.644497525,
+        "sqlite<-datafusion": 33183834.644497525,
+        "duckdb": 5461678.462223471
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.17530540000007022,
+            "move": 0.0015361999976448715,
+            "root": 0.036385999992489815,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2181401999987429
+          },
+          {
+            "fragments": 0.15191059999051504,
+            "move": 0.0011431000020820647,
+            "root": 0.03291340000578202,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1907400000054622
+          },
+          {
+            "fragments": 0.14722630000323988,
+            "move": 0.0011407999991206452,
+            "root": 0.02808000000368338,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20613190000585746
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.16175050000310875,
+            "move": 9.470000804867595e-05,
+            "root": 0.010807200000272132,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.178615600001649
+          },
+          {
+            "fragments": 0.16767480000271462,
+            "move": 9.529999806545675e-05,
+            "root": 0.012309599987929687,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18478949999553151
+          },
+          {
+            "fragments": 0.14910969999618828,
+            "move": 0.00010509999992791563,
+            "root": 0.009466199990129098,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1633673999895109
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.015339600009610876,
+            "move": 0.0005823999963467941,
+            "root": 0.0003023000026587397,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.022727799994754605
+          },
+          {
+            "fragments": 0.015259499996318482,
+            "move": 0.0003203999949619174,
+            "root": 0.0002573000092525035,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.021430799999507144
+          },
+          {
+            "fragments": 0.018798799996147864,
+            "move": 0.0003913999971700832,
+            "root": 0.0002234999992651865,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.02595909999217838
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.008216500005801208,
+            "move": 0.0002948000037577003,
+            "root": 0.00023130000045057386,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.014130300012766384
+          },
+          {
+            "fragments": 0.007729699995252304,
+            "move": 0.00031310001213569194,
+            "root": 0.0002015999925788492,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.013532400000258349
+          },
+          {
+            "fragments": 0.007339999996474944,
+            "move": 0.00028870000096503645,
+            "root": 0.00018679999629966915,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.014236900009564124
+          }
+        ]
+      }
+    },
+    {
+      "start": 2000001,
+      "width": 8192,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 2000001 AND o.o_orderkey < 2008193",
+      "result": {
+        "n": 2048,
+        "customer_key_sum": 152153540
+      },
+      "estimated_costs": {
+        "sqlite<-datafusion": 36699389.03744889,
+        "sqlite<-duckdb": 36699389.03744889,
+        "duckdb": 5544397.389116445,
+        "datafusion": 5544397.389116445
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.1415221999923233,
+            "move": 0.001034000000800006,
+            "root": 0.026421000002301298,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17387800000142306
+          },
+          {
+            "fragments": 0.14096089999657124,
+            "move": 0.0011232999968342483,
+            "root": 0.028676700007054023,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.17541399999754503
+          },
+          {
+            "fragments": 0.17847810000239406,
+            "move": 0.00120009999955073,
+            "root": 0.031015800006571226,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.22052680001070257
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1517001999891363,
+            "move": 0.00012620000052265823,
+            "root": 0.01003419999324251,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.16673889999219682
+          },
+          {
+            "fragments": 0.166484200002742,
+            "move": 0.00011779999476857483,
+            "root": 0.011417600006097928,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18534409999847412
+          },
+          {
+            "fragments": 0.15238739999767859,
+            "move": 0.00010750000365078449,
+            "root": 0.01028010000300128,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.1676871000090614
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.013808399991830811,
+            "move": 0.0030346999992616475,
+            "root": 0.0019224999996367842,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.023527500001364388
+          },
+          {
+            "fragments": 0.018456799996783957,
+            "move": 0.0030584999913116917,
+            "root": 0.0022013999987393618,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.02888589999929536
+          },
+          {
+            "fragments": 0.014395100006368011,
+            "move": 0.0030986000056145713,
+            "root": 0.0031125999958021566,
+            "moved_rows": 2048,
+            "moved_bytes": 33280,
+            "total": 0.027401400002418086
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.01376709999749437,
+            "move": 0.0028534999873954803,
+            "root": 0.0018386000010650605,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.023322599998209625
+          },
+          {
+            "fragments": 0.007136200001696125,
+            "move": 0.0027205999940633774,
+            "root": 0.0019054000003961846,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.017431899992516264
+          },
+          {
+            "fragments": 0.010344700000132434,
+            "move": 0.004993299997295253,
+            "root": 0.0019641999970190227,
+            "moved_rows": 2048,
+            "moved_bytes": 32768,
+            "total": 0.023233899992192164
+          }
+        ]
+      }
+    },
+    {
+      "start": 1200001,
+      "width": 512,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1200001 AND o.o_orderkey < 1200513",
+      "result": {
+        "n": 128,
+        "customer_key_sum": 9486556
+      },
+      "estimated_costs": {
+        "sqlite<-datafusion": 28658706.55108828,
+        "duckdb": 5355204.860025607,
+        "datafusion": 5355204.860025607,
+        "sqlite<-duckdb": 28658706.55108828
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.17690489999949932,
+            "move": 0.001610199993592687,
+            "root": 0.038961600002949126,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2252714000060223
+          },
+          {
+            "fragments": 0.18001759999606293,
+            "move": 0.00210019999940414,
+            "root": 0.035467500012600794,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2267373999929987
+          },
+          {
+            "fragments": 0.21116360000451095,
+            "move": 0.0013900999911129475,
+            "root": 0.044129400004749186,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2626945999945747
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.16995810001390055,
+            "move": 0.00012040000001434237,
+            "root": 0.011695599998347461,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.21997190000547562
+          },
+          {
+            "fragments": 0.22239450000051875,
+            "move": 0.0001652999926591292,
+            "root": 0.014776999989408068,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.24313629999232944
+          },
+          {
+            "fragments": 0.23932580000837334,
+            "move": 0.00011029999586753547,
+            "root": 0.010873199993511662,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.25722240000322927
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.01770820000092499,
+            "move": 0.0006838000117568299,
+            "root": 0.000451300002168864,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.026477699997485615
+          },
+          {
+            "fragments": 0.020879599993349984,
+            "move": 0.0007449999975506216,
+            "root": 0.0005314000009093434,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.02916999999433756
+          },
+          {
+            "fragments": 0.01738859999750275,
+            "move": 0.0008116000099107623,
+            "root": 0.00042830000165849924,
+            "moved_rows": 128,
+            "moved_bytes": 2080,
+            "total": 0.025666999994427897
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.011360499993315898,
+            "move": 0.0006514999986393377,
+            "root": 0.00040249999437946826,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.0194989000010537
+          },
+          {
+            "fragments": 0.007623999990755692,
+            "move": 0.0004961000086041167,
+            "root": 0.00040699999954085797,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.014110600008280016
+          },
+          {
+            "fragments": 0.010671100011677481,
+            "move": 0.00049409999337513,
+            "root": 0.0004327999922679737,
+            "moved_rows": 128,
+            "moved_bytes": 2048,
+            "total": 0.017777200002456084
+          }
+        ]
+      }
+    },
+    {
+      "start": 800001,
+      "width": 32,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 800001 AND o.o_orderkey < 800033",
+      "result": {
+        "n": 8,
+        "customer_key_sum": 493968
+      },
+      "estimated_costs": {
+        "datafusion": 5221680.582224185,
+        "duckdb": 5221680.582224185,
+        "sqlite<-datafusion": 22983924.74452784,
+        "sqlite<-duckdb": 22983924.74452784
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.1804753000033088,
+            "move": 0.0016466000088257715,
+            "root": 0.03793979999318253,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.22809399999096058
+          },
+          {
+            "fragments": 0.152171299996553,
+            "move": 0.0012843000004068017,
+            "root": 0.031240800002706237,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19066249999741558
+          },
+          {
+            "fragments": 0.15049400000134483,
+            "move": 0.0010498000046936795,
+            "root": 0.026619800002663396,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18290559999877587
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.17192729999078438,
+            "move": 0.00013220000255387276,
+            "root": 0.00948439999774564,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.18653579999227077
+          },
+          {
+            "fragments": 0.18714180000824854,
+            "move": 0.00017850000585895032,
+            "root": 0.011745399999199435,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20623860000341665
+          },
+          {
+            "fragments": 0.18934299999091309,
+            "move": 0.00011860000086016953,
+            "root": 0.009470699995290488,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.20524579999619164
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.014758399993297644,
+            "move": 0.00042240000038873404,
+            "root": 0.00033409999741706997,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.022666000004392117
+          },
+          {
+            "fragments": 0.015331299990066327,
+            "move": 0.0003222999948775396,
+            "root": 0.0002334000018890947,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.023549699995783158
+          },
+          {
+            "fragments": 0.013565900007961318,
+            "move": 0.00030450000485870987,
+            "root": 0.0001790999958757311,
+            "moved_rows": 8,
+            "moved_bytes": 130,
+            "total": 0.01914309999847319
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.007774899990181439,
+            "move": 0.00030189999961294234,
+            "root": 0.0001914000022225082,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.015774899991811253
+          },
+          {
+            "fragments": 0.008284900002763607,
+            "move": 0.0002896999940276146,
+            "root": 0.00029830000130459666,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.014842299991869368
+          },
+          {
+            "fragments": 0.007992899991222657,
+            "move": 0.00028670000028796494,
+            "root": 0.0002447000006213784,
+            "moved_rows": 8,
+            "moved_bytes": 128,
+            "total": 0.014201099998899736
+          }
+        ]
+      }
+    },
+    {
+      "start": 1,
+      "width": 131072,
+      "sql": "SELECT COUNT(*) AS n, SUM(c.c_custkey) AS customer_key_sum FROM orders AS o JOIN customer AS c ON o.o_custkey = c.c_custkey WHERE o.o_orderkey >= 1 AND o.o_orderkey < 131073",
+      "result": {
+        "n": 32768,
+        "customer_key_sum": 2452715077
+      },
+      "estimated_costs": {
+        "datafusion": 4940536.0109226685,
+        "duckdb": 4940536.0109226685,
+        "sqlite<-datafusion": 11035280.464213412,
+        "sqlite<-duckdb": 11035280.464213412
+      },
+      "timings": {
+        "duckdb": [
+          {
+            "fragments": 0.15466270000615623,
+            "move": 0.0013417000009212643,
+            "root": 0.03385399999388028,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19575759999861475
+          },
+          {
+            "fragments": 0.20662110000557732,
+            "move": 0.0016807000065455213,
+            "root": 0.044490999993286096,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.26146130000415724
+          },
+          {
+            "fragments": 0.1728175000025658,
+            "move": 0.0012673000019276515,
+            "root": 0.04351420000602957,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.2230031999933999
+          }
+        ],
+        "datafusion": [
+          {
+            "fragments": 0.1813706000102684,
+            "move": 0.00010910000128205866,
+            "root": 0.01093050000781659,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19743909999669995
+          },
+          {
+            "fragments": 0.17186539999966044,
+            "move": 0.00011049999739043415,
+            "root": 0.012529400002676994,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.19097189999592956
+          },
+          {
+            "fragments": 0.22561680000217166,
+            "move": 0.00010820000898092985,
+            "root": 0.018360100002610125,
+            "moved_rows": 150000,
+            "moved_bytes": 1200000,
+            "total": 0.250828400006867
+          }
+        ],
+        "sqlite<-duckdb": [
+          {
+            "fragments": 0.013436499997624196,
+            "move": 0.04596329999912996,
+            "root": 0.024113499996019527,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.0886237000086112
+          },
+          {
+            "fragments": 0.019692700006999075,
+            "move": 0.06438979999802541,
+            "root": 0.03719469999487046,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.12767129999701865
+          },
+          {
+            "fragments": 0.04056759999366477,
+            "move": 0.1580546999903163,
+            "root": 0.071614700005739,
+            "moved_rows": 32768,
+            "moved_bytes": 532480,
+            "total": 0.2811832000006689
+          }
+        ],
+        "sqlite<-datafusion": [
+          {
+            "fragments": 0.007713400002103299,
+            "move": 0.0507967000012286,
+            "root": 0.025406000000657514,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.08906959999876563
+          },
+          {
+            "fragments": 0.011787900002673268,
+            "move": 0.06479669999680482,
+            "root": 0.034902899991720915,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.1175029000005452
+          },
+          {
+            "fragments": 0.01007789999130182,
+            "move": 0.05658670001139399,
+            "root": 0.03773880000517238,
+            "moved_rows": 32768,
+            "moved_bytes": 524288,
+            "total": 0.11265140000614338
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -2,14 +2,14 @@
 
 This repository holds the prototype, workload, raw measurements and analysis scripts for the paper
 
-> T. Gankidi. *Capability-gated, feedback-driven fragment placement for adaptive query optimization across heterogeneous data engines.* Under submission to *Distributed and Parallel Databases*, 2026.
+> T. Gankidi. *Capability-gated, feedback-driven fragment placement for adaptive query optimization across heterogeneous data engines.* Research manuscript, 2026.
 
 Archived releases on Zenodo:
 
 - Code, v1.1: https://doi.org/10.5281/zenodo.25107691 (v1.0: https://doi.org/10.5281/zenodo.25102757)
 - Measurements and results, v1.1: https://doi.org/10.5281/zenodo.25107608 (v1.0: https://doi.org/10.5281/zenodo.25102361)
 
-AdaPlace decides which engine runs which part of a query. A capability gate repairs or rejects fragments whose translation would change results. A cross-engine cost model ranks the remaining placements, and hierarchical Thompson sampling corrects the model from measured runtimes. The prototype runs over SQLite (the operational row store), DuckDB and Apache DataFusion, with lake tables in Parquet.
+AdaPlace decides which engine runs which part of a query. A capability gate screens fragments for known translation hazards and repairs or rejects some of them. A cross-engine cost model ranks the remaining placements, and hierarchical Thompson sampling corrects the model from measured runtimes. The prototype runs over SQLite (the operational row store), DuckDB and Apache DataFusion, with lake tables in Parquet.
 
 ## Layout
 
@@ -68,6 +68,28 @@ python replay.py ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl
 python figures.py
 ```
 
+Replay the fixed and restricted robustness controls used in the revised manuscript:
+
+```
+python robustness_controls.py ../results/robustness_controls.json ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl
+```
+
+The controls reuse the published measurement matrix and cost-distortion streams. The
+existing replay remains the source for the original figures and archived aggregates.
+
+Reproduce the follow-up range-join measurements and the mixed-workload replay:
+
+```bash
+python selective_join.py ../data/sf1 ../results/selective_join.json
+python replay_mixed.py ../results/mixed_replay.json ../results/matrix_sf1.jsonl ../results/selective_join.json
+```
+
+Generate the SF 1 data first using the commands below. The range-join measurements use one
+machine and vary only the key interval while comparing all four approved placements. The
+mixed replay combines the original SF 1 matrix with the measured range-join matrix.
+The published Zenodo v1.1 snapshot predates these follow-up experiments and the fixed
+and restricted robustness controls.
+
 Re-run the divergence suite (seconds; it needs no data):
 
 ```
@@ -85,7 +107,7 @@ python live_and_overhead.py ../data/sf0.1 ../results/live_overhead.json 200
 python live_seeds.py ../data/sf0.1 ../results/live_seeds.json 200 1 2 3 4 5
 ```
 
-`run_matrix.py` resumes from records already present in its output file, so delete the shipped file first if you want a fresh matrix.
+`run_matrix.py` resumes from records already present in its output file. For a fresh matrix use a new output filename, so you can preserve the shipped measurements.
 
 The replay prediction that Section 6.6 compares with the live run (200 queries at SF 0.1, ten seeds) comes from the shipped matrix:
 
@@ -100,7 +122,8 @@ python replay_baselines.py ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.j
 python check_pg_tpch.py "host=localhost user=postgres dbname=postgres" ../results/matrix_sf0.1.jsonl ../results/matrix_sf1.jsonl ../results/tpch_pg18.txt
 ```
 
-`check_pg_tpch.py` needs `duckdb` and `psycopg` and a role that may create databases.
+`check_pg_tpch.py` needs `duckdb`, `psycopg` and a PostgreSQL role with TEMP permission.
+It loads the reference in temporary tables scoped to its connection. It does not create or drop databases.
 
 Check the expected values of the suite against PostgreSQL (any reachable server):
 

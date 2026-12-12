@@ -166,6 +166,24 @@ def agg(runs):
     return res
 
 
+def miscalibration_scale(factor, seed):
+    """Draw one multiplier per root/sideways-key-passing class."""
+    rng = random.Random(1000 + seed)
+    scales = {}
+
+    def scale(arm):
+        key = arm.split("<-")[0]
+        if arm.endswith("+sip"):
+            key += "+sip"
+        if "nopush" in arm:
+            key += "np"
+        if key not in scales:
+            scales[key] = math.exp(rng.uniform(-math.log(factor), math.log(factor))) if factor > 1 else 1.0
+        return scales[key]
+
+    return scale
+
+
 def main():
     inst, meta = load(sys.argv[1:])
     results = {"meta": meta, "n_instances": len(inst)}
@@ -216,22 +234,14 @@ def main():
         gen.append(summarise(out))
     results["generalisation_unseen"] = agg(gen)
 
-    # Robustness to cost-model miscalibration: each arm family's cost multiplied by a random factor
-    # drawn log-uniformly from [1/F, F] (same factors given to static and AdaPlace).
+    # Robustness to cost-model miscalibration (same factors for all compared policies).
     rob = {}
     for F in (1, 10, 100):
-        rr = []
-        for s in SEEDS:
-            r = random.Random(1000 + s)
-            fam = {}
-
-            def scale(a):
-                k = a.split("<-")[0] + ("+sip" if a.endswith("+sip") else "") + ("np" if "nopush" in a else "")
-                if k not in fam:
-                    fam[k] = math.exp(r.uniform(-math.log(F), math.log(F))) if F > 1 else 1.0
-                return fam[k]
-
-            rr.append(summarise(stream(inst, [Static(), Oracle(inst), Ada(s)], STEPS, s, cost_scale=scale)))
+        rr = [
+            summarise(stream(inst, [Static(), Oracle(inst), Ada(s)], STEPS, s,
+                             cost_scale=miscalibration_scale(F, s)))
+            for s in SEEDS
+        ]
         rob[F] = agg(rr)
         rob[F]["per_seed_regret"] = {n: [x[n]["total_regret"] for x in rr] for n in rr[0]}
         rob[F]["per_seed_latency"] = {n: [x[n]["total_latency"] for x in rr] for n in rr[0]}
