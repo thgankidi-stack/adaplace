@@ -158,6 +158,7 @@ python check_pg_expected.py "host=localhost port=5432 user=postgres dbname=postg
 
 - The workloads are derived from TPC-H. The results are not TPC-H benchmark results and are not comparable with published TPC-H results.
 - The TPC-H data are not included. `gen_data.py` regenerates them deterministically with DuckDB's TPC-H extension.
+- Manuscript preparation. We used ChatGPT, an AI assistant from OpenAI, to help draft and edit text. The authors chose the topic and the argument, supplied the experience described here, and reviewed every claim, source and code listing before submission.
 - Claude (Anthropic), through Claude Code, assisted with prototype implementation and experiment scripting. OpenAI Codex assisted with supplemental experiments, analysis and revisions to the reproducibility code. The author specified each component, reviewed the code and checked its behaviour against the engines' own results.
 
 ## Licence
